@@ -1,0 +1,33 @@
+{
+  "renderer": "Playwright Chromium",
+  "playwrightVersion": "1.59.0 (repo package)",
+  "browserVersion": "147.0.7727.15",
+  "executablePath": "/home/howard/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "deviceScaleFactor": 1,
+  "input": "/home/howard/workspace/ai-engineering-talk/experiments/visual-design-explore/knowledge-guided/smoke/minimal-render-test.svg",
+  "inputSha256": "2b99842e5f7f9eb428f06737f00faea4e8a4c01010e15271ee613a951cd5ecc2",
+  "output": "/home/howard/workspace/ai-engineering-talk/experiments/visual-design-explore/knowledge-guided/smoke/evidence/minimal-render-test.png",
+  "outputSha256": "34cb23a70d16e8801237d710439867ec2f3a3d68682584a8d5571ab847c27d3b",
+  "outputBytes": 34934,
+  "pngDimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "domObservation": {
+    "svg": {
+      "width": "1600",
+      "height": "900",
+      "viewBox": "0 0 1600 900",
+      "renderedWidth": 1600,
+      "renderedHeight": 900
+    },
+    "documentFontsStatus": "loaded",
+    "dejavuSansAvailable": true,
+    "text": "\n  \n  \n  \n  \n  \n  \n  Renderer smoke test\n  source\n  output\n  unrelated technical fixture\n"
+  },
+  "elapsedMs": 288
+}

@@ -1,6 +1,6 @@
 # Visual Design Method Research Plan
 
-> **目前進度：** Phase 1 與 Phase 2 已完成；Phase 3 已完成 P3-E0、P3-E1a Common Input Preparation 與 P3-E1b Knowledge Package Preparation。P3-E1c Execution Environment 與 P3-E1d Evaluation & Freeze 尚未開始；尚未執行 A/B run，也未建立固定 Workflow。本輪不宣告整個實驗輸入已凍結。詳見 [`knowledge-guided-experiment-plan.md`](./knowledge-guided-experiment-plan.md)。
+> **目前進度：** Phase 1 與 Phase 2 已完成；Phase 3 已完成 P3-E0、P3-E1a Common Input Preparation、P3-E1b Knowledge Package Preparation 與 P3-E1c Execution Environment feasibility review。P3-E1c 留有原生 sandbox、Agent network policy、token／tool hard budget 與 hidden context 的待確認缺口；P3-E1d Evaluation & Freeze 尚未開始。尚未執行 A/B run，也未建立固定 Workflow；本輪不宣告整個實驗輸入已凍結。詳見 [`knowledge-guided-experiment-plan.md`](./knowledge-guided-experiment-plan.md)。
 
 ## 1. 研究目的
 
@@ -176,14 +176,14 @@ Phase 2 的結論是方法責任與邊界的整理，不是固定 Method Integra
 | Milestone | 工作 | Status | 範圍界線 |
 |---|---|---|---|
 | P3-E0 | Experiment Definition | **Completed** | 已定義 Common Input、Knowledge Boundary、Execution Isolation、Evaluation、Feasibility Criteria；不執行 run。 |
-| P3-E1 | Knowledge & Input Preparation | **In progress — E1a/E1b completed; E1c/E1d pending** | E1a 已完成 Common Input；E1b 已完成 Knowledge Package、quality／leakage review 與 package checksum；E1c、E1d 尚未完成。 |
+| P3-E1 | Knowledge & Input Preparation | **In progress — E1a/E1b/E1c completed with gaps; E1d pending** | E1a 已完成 Common Input；E1b 已完成 Knowledge Package、quality／leakage review 與 package checksum；E1c 已完成環境 feasibility review，但 hard budget、Agent network policy 與 hidden context 仍待 E1d 前確認。 |
 | P3-E1a | Common Input Preparation | **Completed** | 已建立 [`common-input.md`](./knowledge-guided/common-input.md)、研究者專用 [`common-input-review.md`](./knowledge-guided/common-input-review.md)，並記錄 Common Input SHA-256；本輪不宣告整個實驗輸入凍結。 |
 | P3-E1b | Knowledge Package Preparation | **Completed** | 已建立 [`knowledge/`](./knowledge-guided/knowledge/) 下的 Agent-facing Knowledge Package、研究者專用 [`knowledge-review.md`](./knowledge-guided/knowledge-review.md)，完成 Knowledge Quality Review、Solution Leakage Review 與逐檔 SHA-256；不包含 execution environment。 |
-| P3-E1c | Execution Environment | Pending | 尚未確認 model／設定、renderer、隔離目錄、network policy、budget、停止規則、人工介入與可觀察紀錄。 |
+| P3-E1c | Execution Environment | **Completed with gaps** | 已核對 Codex／Playwright／Chromium／font、renderer、PNG observation、JSONL usage／tool events，並以 dummy namespace 實測 allowlist isolation；原生 nested sandbox、Agent tool network deny、token／tool hard stop 與 host hidden context 尚未完全可控，詳見 [`execution-environment.md`](./knowledge-guided/execution-environment.md)。 |
 | P3-E1d | Evaluation & Freeze | Pending | 尚未確認最終 A/B 輸入、評估程序、匿名 review、偏差處理與整體 experiment input freeze。 |
 | P3-E2 | Baseline Run | Pending | 尚未執行 A。 |
 | P3-E3 | Knowledge-guided Run | Pending | 尚未執行 B。 |
 | P3-E4 | Comparative Evaluation | Pending | 尚未匿名審查或比較產物。 |
 | P3-E5 | Replication Decision | Pending | 尚未決定 replication。 |
 
-P3-E0 的完整規格、隔離污染檢查、可控制／可記錄／無法完全控制的條件、相同預算與停止規則、Artifact Quality／Design Behavior／Execution Cost 評估，以及尚未決定的實驗條件，均記錄於 [`knowledge-guided-experiment-plan.md`](./knowledge-guided-experiment-plan.md)。P3-E1a 與 P3-E1b 已分別完成 Common Input 與 Knowledge Package preparation；本輪完成後停止，不進入 P3-E1c。P3-E1c 仍需確認 execution environment，P3-E1d 才能確認評估與整體 input freeze；不能以 Common Input 或 Knowledge Package checksum 代替整體凍結。
+P3-E0 的完整規格、隔離污染檢查、可控制／可記錄／無法完全控制的條件、相同預算與停止規則、Artifact Quality／Design Behavior／Execution Cost 評估，以及尚未決定的實驗條件，均記錄於 [`knowledge-guided-experiment-plan.md`](./knowledge-guided-experiment-plan.md)。P3-E1a 與 P3-E1b 已分別完成 Common Input 與 Knowledge Package preparation；P3-E1c 已完成 execution environment feasibility review，但保留硬性缺口與 E1d 待確認事項。本輪完成 E1c 後停止，不進入 P3-E1d；不能以 Common Input 或 Knowledge Package checksum 代替整體凍結。
