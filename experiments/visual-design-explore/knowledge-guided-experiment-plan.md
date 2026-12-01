@@ -4,11 +4,11 @@
 
 - **Phase：** Phase 3 先導實驗
 - **Milestone：** P3-E0 — Experiment Definition
-- **狀態：** 已完成定義；未執行 A/B run
+- **狀態：** P3-E0 已完成；P3-E1a 已完成 Common Input preparation；E1b 未開始；未執行 A/B run
 - **研究案例：** S04 Order API message contract，使用 State 3 的資訊範圍
 - **目標產物：** 每個條件各一張 1600×900 的 SVG 與 PNG
 - **前置基準：** Phase 2 已於 `bec78c6` 收束；本文件不建立固定 Method Integration Workflow
-- **後續：** P3-E1 以前不得製作 Knowledge Package、執行 agent 或生成新圖形
+- **後續：** E1a 僅準備 Common Input；E1b 尚未開始，不得執行 agent、生成新圖形或宣告整個實驗輸入已凍結
 
 本文件是第一輪 feasibility pilot 的實驗契約。它只定義共同輸入、控制變數、隔離方式、評估與可行性門檻；不把 Phase 1／2 的方法目錄改寫成固定順序，也不把 S04 既有設計答案當作目標答案。
 
@@ -40,7 +40,7 @@ State 3 在本輪表示「必須共同處理的語意範圍」，不是既有 St
 
 ## 2. Common Input
 
-A、B 兩組必須取得完全相同的 Common Input。Common Input 應在 P3-E1 產生單一凍結版本與 checksum；本節先定義其內容，不在 P3-E0 製作檔案。
+A、B 兩組必須取得完全相同的 Common Input。P3-E1a 產生 Common Input candidate、研究者 crosswalk 與 checksum；完整 P3-E1（包含 E1b）結束時，才在 P3-E2／P3-E3 開始前確認 Common Input、Knowledge Package 與其餘執行條件的最終版本。本節先定義內容，不在 P3-E0 製作檔案。
 
 ### 2.1 共同設計任務
 
@@ -56,7 +56,7 @@ Agent 收到的任務是：
 
 | 類別 | 必須共同提供的內容 |
 | --- | --- |
-| 來源邊界 | S04 使用指定 historical source revision 的設計案例；不得將既有 mock／fixture 說成目前 runtime 或真實外部 API／資料庫證據。實際 revision 與 source index 於 P3-E1 凍結。 |
+| 來源邊界 | S04 使用指定 historical source revision 的設計案例；不得將既有 mock／fixture 說成目前 runtime 或真實外部 API／資料庫證據。revision、source index 與 Common Input checksum 已於 E1a 記錄；是否納入最終執行包於 E1 結束時確認。 |
 | 同一輸入 | `?fromDate=2026-01-01`，缺少 `toDate` 的同一個 invalid query。 |
 | 兩個 response | `AI-direct response` 與 `Project-convention response` 都接收同一輸入，且都產生 API 層的 invalid-query response。 |
 | 共同 envelope | 兩個 response 都有 HTTP `400`、`code: INVALID_QUERY`、`data: null`，並各自攜帶 `message`。 |
@@ -112,7 +112,7 @@ P3-E1 只可依下列規格整理 package：
 6. **局部變數控制：** 若調整 encoding、weight、treatment 或 composition，應說明哪些條件被固定、哪些變數改變，以及哪些 perceptual outcome 仍未驗證。
 7. **自主選擇原則：** Agent 可以依實際不確定性選擇、跳過或重做方法；方法數量、文件數量與是否重現 Phase 1／2 步驟不得直接成為品質分數。
 
-Package 可以包含上述規則的短例子，但例子不得使用 S04 的實際值、既有圖形、座標、layout、representation 或成品。Package 的 checksum、內容目錄及排除清單要在 P3-E1 凍結。
+Package 可以包含上述規則的短例子，但例子不得使用 S04 的實際值、既有圖形、座標、layout、representation 或成品。Package 的 checksum、內容目錄及排除清單要在 E1b 準備後，於完整 E1 結束、E2／E3 開始前確認。
 
 ### 3.3 Knowledge Package 的禁止內容
 
@@ -166,7 +166,7 @@ A、B 各使用一個全新的、互不共享歷史脈絡的 session，以及獨
 - `T_wall`：從第一個 agent action 起算的 wall-clock 上限；
 - `T_tool`：工具調用次數上限。
 
-精確數值、計數方式與是否包含輸入 package 的 token，必須在 P3-E1 開始前凍結。B 因額外 package 產生的輸入 token 要單獨記錄，不得在事後改變 B 的上限。
+精確數值、計數方式與是否包含輸入 package 的 token，必須在完整 P3-E1 結束、P3-E2／P3-E3 開始前確認。E1a 可先記錄 Common Input checksum，但不得以此代替預算凍結。B 因額外 package 產生的輸入 token 要單獨記錄，不得在事後改變 B 的上限。
 
 兩組採同一停止規則：
 
@@ -190,7 +190,7 @@ A、B 各使用一個全新的、互不共享歷史脈絡的 session，以及獨
 | 閱讀路徑 | 觀眾是否能逐條追蹤兩個 response 到正確的 `message`、catalog lookup 與 outcome；是否存在錯誤合流或跨區對照負擔。 | Design Judgment；路徑座標與交叉可作客觀輔助，不宣稱閱讀速度。 |
 | 構圖與密度 | 單張畫面是否在 1600×900 內形成清楚分組、留白與比較關係；完整性與資訊負荷的 trade-off 是否被記錄。 | Design Judgment；不得推導觀眾理解、投影效果或通用最佳構圖。 |
 
-建議使用固定的 0–3 描述量表（0＝缺失／錯誤、1＝部分存在但高度歧義、2＝大致可追蹤但有明顯取捨、3＝清楚且無已知關係缺口），並要求每個分數附 artifact location 或 review note。量表、審查者人數與 adjudication 方式須在 P3-E1 凍結。
+建議使用固定的 0–3 描述量表（0＝缺失／錯誤、1＝部分存在但高度歧義、2＝大致可追蹤但有明顯取捨、3＝清楚且無已知關係缺口），並要求每個分數附 artifact location 或 review note。量表、審查者人數與 adjudication 方式須在完整 P3-E1 結束、P3-E2／P3-E3 開始前確認。
 
 ### 5.2 Design Behavior
 
@@ -267,22 +267,24 @@ P3-E2 與 P3-E3 各只執行一次，P3-E4 只做描述性比較與程序檢查�
 | Milestone | 本輪定義 | 本文件狀態 |
 | --- | --- | --- |
 | P3-E0 | 凍結研究問題、Common Input 邊界、Knowledge Boundary、隔離、預算原則、評估與 feasibility criteria | **Completed** |
-| P3-E1 | 整理並 checksum Common Input 與 B Knowledge Package，完成執行環境與人工確認 | Pending；不得在 P3-E0 執行 |
+| P3-E1 | Knowledge & Input Preparation：E1a Common Input；E1b Knowledge Package／execution preparation | **In progress — E1a completed; E1b pending** |
+| P3-E1a | 整理並 checksum Common Input，完成來源 crosswalk 與 leakage review | **Completed；本輪到此停止** |
+| P3-E1b | 整理 B Knowledge Package、執行環境與人工確認 | Pending；不得在本輪執行 |
 | P3-E2 | 執行 A Baseline 一次並封存紀錄 | Pending |
 | P3-E3 | 執行 B Knowledge-guided 一次並封存紀錄 | Pending |
 | P3-E4 | 匿名 artifact review、trace／cost review 與描述性比較 | Pending |
 | P3-E5 | 依隔離、證據完整度與差異可解釋性決定是否 replication | Pending |
 
-每個 milestone 仍須獨立確認；完成 P3-E0 不授權自動進入 P3-E1，也不代表已開始 Phase 3 執行。
+每個 milestone 仍須獨立確認；完成 P3-E0 不授權自動進入 P3-E1。完成 E1a 也不代表完整 E1 已完成、最終執行條件已凍結或已開始 Phase 3 run；只有在 E1 完成後、E2／E3 開始前，才進行一次最終條件確認。
 
 ## 8. 尚未決定、限制與人工確認事項
 
-### 尚未決定，必須在 P3-E1 前凍結
+### 尚未決定，必須在 P3-E1 結束、P3-E2／P3-E3 開始前確認
 
 - 實際 model／model version、sampling 設定、seed 可用性與輸入／輸出 token 的計數方式。
 - 精確 `T_token`、`T_wall`、`T_tool` 數值，以及工具呼叫、renderer、validation 的 allowlist。
 - Session／working-directory 的實作、是否可限制 repository 讀取、network policy 與外部資料封鎖方式。
-- Common Input 的最終 prompt、historical source revision、source index 與 checksum。
+- Common Input 的最終採用版本與 prompt；E1a 已記錄 historical source revision、source index 與 candidate checksum，E1 結束時確認是否作為最終執行輸入。
 - Knowledge Package 的最終文字、泛用例子、檔案格式、checksum、排除清單與版本責任人。
 - Skill、`AGENTS.md`、MCP snapshot 的實際可觀察範圍；平台無法揭露的部分如何標示 Unverified。
 - SVG／PNG renderer、artifact validator、pixel／hash 核對方式與可接受的技術 failure 定義。
@@ -299,4 +301,4 @@ P3-E2 與 P3-E3 各只執行一次，P3-E4 只做描述性比較與程序檢查�
 
 ### 需要人工確認
 
-在 P3-E1 開始前，研究者必須確認：A／B 的可讀檔案範圍確實足以隔離、兩組工具與 model 設定可重現、package 沒有偷渡 S04 解法、停止條件與人工介入政策可執行、以及匿名 review 的資訊邊界能被遵守。若任一項無法確認，應回到 P3-E0 修訂規格，不得直接開始 run。
+在完整 P3-E1 結束、P3-E2／P3-E3 開始前，研究者必須確認：A／B 的可讀檔案範圍確實足以隔離、兩組工具與 model 設定可重現、package 沒有偷渡 S04 解法、停止條件與人工介入政策可執行、以及匿名 review 的資訊邊界能被遵守。若任一項無法確認，應回到 P3-E0 修訂規格，不得直接開始 run。
