@@ -4,11 +4,11 @@
 
 - **Phase：** Phase 3 先導實驗
 - **Milestone：** P3-E0 — Experiment Definition
-- **狀態：** P3-E0 已完成；P3-E1a 已完成 Common Input preparation；E1b 未開始；未執行 A/B run
+- **狀態：** P3-E0 已完成；P3-E1a 與 P3-E1b 已完成；P3-E1c／E1d 尚未開始；未執行 A/B run
 - **研究案例：** S04 Order API message contract，使用 State 3 的資訊範圍
 - **目標產物：** 每個條件各一張 1600×900 的 SVG 與 PNG
 - **前置基準：** Phase 2 已於 `bec78c6` 收束；本文件不建立固定 Method Integration Workflow
-- **後續：** E1a 僅準備 Common Input；E1b 尚未開始，不得執行 agent、生成新圖形或宣告整個實驗輸入已凍結
+- **後續：** E1b 已完成 Knowledge Package preparation；E1c／E1d 尚未開始，不得執行 agent、生成新圖形或宣告整個實驗輸入已凍結
 
 本文件是第一輪 feasibility pilot 的實驗契約。它只定義共同輸入、控制變數、隔離方式、評估與可行性門檻；不把 Phase 1／2 的方法目錄改寫成固定順序，也不把 S04 既有設計答案當作目標答案。
 
@@ -40,7 +40,7 @@ State 3 在本輪表示「必須共同處理的語意範圍」，不是既有 St
 
 ## 2. Common Input
 
-A、B 兩組必須取得完全相同的 Common Input。P3-E1a 產生 Common Input candidate、研究者 crosswalk 與 checksum；完整 P3-E1（包含 E1b）結束時，才在 P3-E2／P3-E3 開始前確認 Common Input、Knowledge Package 與其餘執行條件的最終版本。本節先定義內容，不在 P3-E0 製作檔案。
+A、B 兩組必須取得完全相同的 Common Input。P3-E1a 產生 Common Input candidate、研究者 crosswalk 與 checksum；完整 P3-E1（E1a–E1d）結束時，才在 P3-E2／P3-E3 開始前確認 Common Input、Knowledge Package 與其餘執行條件的最終版本。本節先定義內容，不在 P3-E0 製作檔案。
 
 ### 2.1 共同設計任務
 
@@ -112,7 +112,7 @@ P3-E1 只可依下列規格整理 package：
 6. **局部變數控制：** 若調整 encoding、weight、treatment 或 composition，應說明哪些條件被固定、哪些變數改變，以及哪些 perceptual outcome 仍未驗證。
 7. **自主選擇原則：** Agent 可以依實際不確定性選擇、跳過或重做方法；方法數量、文件數量與是否重現 Phase 1／2 步驟不得直接成為品質分數。
 
-Package 可以包含上述規則的短例子，但例子不得使用 S04 的實際值、既有圖形、座標、layout、representation 或成品。Package 的 checksum、內容目錄及排除清單要在 E1b 準備後，於完整 E1 結束、E2／E3 開始前確認。
+Package 可以包含上述規則的短例子，但例子不得使用 S04 的實際值、既有圖形、座標、layout、representation 或成品。Package 的 checksum、內容目錄及排除清單已在 E1b 準備後記錄；仍要在完整 E1 結束、E2／E3 開始前由 E1d 確認最終版本。
 
 ### 3.3 Knowledge Package 的禁止內容
 
@@ -267,15 +267,17 @@ P3-E2 與 P3-E3 各只執行一次，P3-E4 只做描述性比較與程序檢查�
 | Milestone | 本輪定義 | 本文件狀態 |
 | --- | --- | --- |
 | P3-E0 | 凍結研究問題、Common Input 邊界、Knowledge Boundary、隔離、預算原則、評估與 feasibility criteria | **Completed** |
-| P3-E1 | Knowledge & Input Preparation：E1a Common Input；E1b Knowledge Package／execution preparation | **In progress — E1a completed; E1b pending** |
-| P3-E1a | 整理並 checksum Common Input，完成來源 crosswalk 與 leakage review | **Completed；本輪到此停止** |
-| P3-E1b | 整理 B Knowledge Package、執行環境與人工確認 | Pending；不得在本輪執行 |
+| P3-E1 | Knowledge & Input Preparation：E1a Common Input；E1b Knowledge Package；E1c Execution Environment；E1d Evaluation & Freeze | **In progress — E1a/E1b completed; E1c/E1d pending** |
+| P3-E1a | 整理並 checksum Common Input，完成來源 crosswalk 與 leakage review | **Completed** |
+| P3-E1b | 整理 B Knowledge Package，完成 Knowledge Quality Review、Solution Leakage Review 與 package checksum | **Completed；本輪到此停止** |
+| P3-E1c | 確認 execution environment、隔離、model／renderer、budget、停止規則與人工介入 | Pending；不得在本輪執行 |
+| P3-E1d | 確認評估程序、匿名 review、偏差處理與整體 experiment input freeze | Pending；不得在本輪執行 |
 | P3-E2 | 執行 A Baseline 一次並封存紀錄 | Pending |
 | P3-E3 | 執行 B Knowledge-guided 一次並封存紀錄 | Pending |
 | P3-E4 | 匿名 artifact review、trace／cost review 與描述性比較 | Pending |
 | P3-E5 | 依隔離、證據完整度與差異可解釋性決定是否 replication | Pending |
 
-每個 milestone 仍須獨立確認；完成 P3-E0 不授權自動進入 P3-E1。完成 E1a 也不代表完整 E1 已完成、最終執行條件已凍結或已開始 Phase 3 run；只有在 E1 完成後、E2／E3 開始前，才進行一次最終條件確認。
+每個 milestone 仍須獨立確認；完成 P3-E0 不授權自動進入 P3-E1。完成 E1a 或 E1b 都不代表完整 E1 已完成、最終執行條件已凍結或已開始 Phase 3 run；E1c／E1d 完成後、E2／E3 開始前，才進行一次最終條件確認。
 
 ## 8. 尚未決定、限制與人工確認事項
 
