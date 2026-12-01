@@ -4,11 +4,11 @@
 
 - **Phase：** Phase 3 先導實驗
 - **Milestone：** P3-E0 — Experiment Definition
-- **狀態：** P3-E0、P3-E1a、P3-E1b 已完成；P3-E1c 已完成 feasibility review 並記錄 gaps；P3-E1d 尚未開始；未執行 A/B run
+- **狀態：** P3-E0、P3-E1a、P3-E1b 已完成；P3-E1c 已完成 feasibility review 並記錄 gaps；P3-E1d-1a dummy-only Minimal Visual Feedback Probe 已完成，但原 P3-E1d-1 gate 仍為 Blocked；P3-E1d Evaluation & Freeze 尚未開始；未執行 A/B run
 - **研究案例：** S04 Order API message contract，使用 State 3 的資訊範圍
 - **目標產物：** 每個條件各一張 1600×900 的 SVG 與 PNG
 - **前置基準：** Phase 2 已於 `bec78c6` 收束；本文件不建立固定 Method Integration Workflow
-- **後續：** E1c feasibility evidence 已記錄於 [`knowledge-guided/execution-environment.md`](./knowledge-guided/execution-environment.md)；E1d 尚未開始，不得執行正式 A/B、生成 S04 新圖形或宣告整個實驗輸入已凍結
+- **後續：** E1c feasibility evidence 已記錄於 [`knowledge-guided/execution-environment.md`](./knowledge-guided/execution-environment.md)；P3-E1d-1a evidence 已記錄於 [`knowledge-guided/visual-feedback-probe.md`](./knowledge-guided/visual-feedback-probe.md)；E1d Evaluation & Freeze 尚未開始，不得執行正式 A/B、生成 S04 新圖形或宣告整個實驗輸入已凍結
 
 本文件是第一輪 feasibility pilot 的實驗契約。它只定義共同輸入、控制變數、隔離方式、評估與可行性門檻；不把 Phase 1／2 的方法目錄改寫成固定順序，也不把 S04 既有設計答案當作目標答案。
 

@@ -1,6 +1,6 @@
 # Visual Design Method Research Plan
 
-> **目前進度：** Phase 1 與 Phase 2 已完成；Phase 3 已完成 P3-E0、P3-E1a Common Input Preparation、P3-E1b Knowledge Package Preparation 與 P3-E1c Execution Environment feasibility review。P3-E1d-1 Execution Gate 已執行但判定 **Blocked**：integrated visual feedback 尚未在安全 Agent session 內完成，nested execution、Agent network policy、credential boundary、token／tool hard budget 與 hidden context 仍有 blocking gaps。P3-E1d Evaluation & Freeze 尚未完成；尚未執行 A/B run，也未建立固定 Workflow；本輪不宣告整個實驗輸入已凍結。詳見 [`knowledge-guided/execution-gate.md`](./knowledge-guided/execution-gate.md)。
+> **目前進度：** Phase 1 與 Phase 2 已完成；Phase 3 已完成 P3-E0、P3-E1a Common Input Preparation、P3-E1b Knowledge Package Preparation 與 P3-E1c Execution Environment feasibility review。P3-E1d-1 Execution Gate 的原 decision record 仍判定 **Blocked**；本輪新增 P3-E1d-1a Minimal Visual Feedback Probe，已在 dummy-only fresh agent session 以 resvg 完成最小 visual feedback loop，但不解除 nested execution、Agent network policy、credential boundary、token／tool hard budget 與 hidden context 等 blocking gaps。P3-E1d Evaluation & Freeze 尚未完成；尚未執行 A/B run，也未建立固定 Workflow；本輪不宣告整個實驗輸入已凍結。詳見 [`knowledge-guided/execution-gate.md`](./knowledge-guided/execution-gate.md) 與 [`knowledge-guided/visual-feedback-probe.md`](./knowledge-guided/visual-feedback-probe.md)。
 
 ## 1. 研究目的
 
@@ -181,6 +181,7 @@ Phase 2 的結論是方法責任與邊界的整理，不是固定 Method Integra
 | P3-E1b | Knowledge Package Preparation | **Completed** | 已建立 [`knowledge/`](./knowledge-guided/knowledge/) 下的 Agent-facing Knowledge Package、研究者專用 [`knowledge-review.md`](./knowledge-guided/knowledge-review.md)，完成 Knowledge Quality Review、Solution Leakage Review 與逐檔 SHA-256；不包含 execution environment。 |
 | P3-E1c | Execution Environment | **Completed with gaps** | 已核對 Codex／Playwright／Chromium／font、renderer、PNG observation、JSONL usage／tool events，並以 dummy namespace 實測 allowlist isolation；原生 nested sandbox、Agent tool network deny、token／tool hard stop 與 host hidden context 尚未完全可控，詳見 [`execution-environment.md`](./knowledge-guided/execution-environment.md)。 |
 | P3-E1d-1 | Execution Gate | **Completed — Blocked** | 已在不使用 S04／Common Input／Knowledge Package 的 dummy task 上驗證 sentinel、fresh session、Agent SVG creation、JSONL evidence 與外層 direct renderer；安全 Agent-native renderer 仍因 Chromium `SIGTRAP` 失敗，沒有同 session PNG observation／after artifact，且 nested hidden paths 與 network／credential boundary 未完成，詳見 [`knowledge-guided/execution-gate.md`](./knowledge-guided/execution-gate.md)。 |
+| P3-E1d-1a | Minimal Visual Feedback Probe | **Completed — Probe Pass; Gate remains Blocked** | 以固定 `@resvg/resvg-js@2.6.2` 排除 Chromium dependency，在 dummy-only fresh agent session 完成 before SVG → PNG → same-session image observation → after SVG → PNG；不修改原 E1d-1 Blocked decision，也不代表 safe CLI initialization、完整隔離、budget 或正式 A/B 已通過，詳見 [`knowledge-guided/visual-feedback-probe.md`](./knowledge-guided/visual-feedback-probe.md)。 |
 | P3-E1d | Evaluation & Freeze | Pending | 尚未確認最終 A/B 輸入、評估程序、匿名 review、偏差處理與整體 experiment input freeze。 |
 | P3-E2 | Baseline Run | Pending | 尚未執行 A。 |
 | P3-E3 | Knowledge-guided Run | Pending | 尚未執行 B。 |

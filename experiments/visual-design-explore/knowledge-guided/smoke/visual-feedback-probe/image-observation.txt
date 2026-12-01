@@ -1,0 +1,11 @@
+Observed defect: the “Verify” box was vertically misaligned below the other flow nodes.
+
+Change made: copied `before.svg` to `after.svg`, then aligned the “Verify” box and its text with the main row.
+
+Artifacts:
+
+- `after.svg`
+- `after.png`
+- `after-render.json`
+
+Rendering succeeded at 1600×900.
