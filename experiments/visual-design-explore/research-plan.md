@@ -1,5 +1,7 @@
 # Visual Design Method Research Plan
 
+> **目前進度：** Phase 1 與 Phase 2 已完成；Phase 3 目前只完成 P3-E0 實驗定義，尚未執行 A/B run、製作 Knowledge Package 或建立固定 Workflow。詳見 [`knowledge-guided-experiment-plan.md`](./knowledge-guided-experiment-plan.md)。
+
 ## 1. 研究目的
 
 建立可由 Agent 與設計者共同使用的視覺設計方法，確認不同設計工作的責任邊界、適用條件、產物依賴及驗收方式。
@@ -23,7 +25,7 @@ Phase 1 的既有產物作為研究基準，不要求重新執行或修改。
 |---|---|---|
 | 1 | Method Exploration | 辨識設計問題並探索局部方法（已完成） |
 | 2 | Boundary Consolidation | 確認仍需分離的工作責任 |
-| 3 | Method Integration | 驗證不同方法如何共同完成設計工作 |
+| 3 | Method Integration（先導：Knowledge-guided Feasibility Pilot） | 在不建立固定 Workflow 的前提下，控制是否提供設計方法知識，觀察 Agent 自主視覺設計的可行性與初步差異 |
 | 4 | Cross-case Validation | 確認方法的適用範圍與限制 |
 | 5 | Method Engineering | 建立方法選擇、工具及 Skill |
 
@@ -162,3 +164,22 @@ Phase 2 實際完成 S04 單一案例上的三項責任邊界研究與本次方�
 每次只執行一個已確認的 Milestone；P2-R 已完成，完成後停止並提交審查。
 
 維持 Draft PR #21，不自動合併、不自動進入下一個 Milestone。
+
+## 11. Phase 3 先導實驗定位與進度
+
+Phase 2 的結論是方法責任與邊界的整理，不是固定 Method Integration Workflow。Phase 3 因此先以控制變數的 feasibility pilot 開始：在相同 S04 State 3 設計任務、案例事實、工具、模型與執行條件下，比較不額外提供本研究 Design Knowledge 的 A Baseline，與額外提供受邊界控制的 Knowledge Package、但不強制方法選擇或執行順序的 B Knowledge-guided。
+
+本階段第一輪只各執行一次，目的限於確認隔離、可比性、紀錄與評估流程是否成立，以及描述性觀察可能的初步差異。它不宣稱方法有效、品質改善、成本改善或跨案例通用性；既有 Phase 1／2 研究結論與 S04 既有產物不被改寫成實驗答案。
+
+### Phase 3 Milestone Status
+
+| Milestone | 工作 | Status | 範圍界線 |
+|---|---|---|---|
+| P3-E0 | Experiment Definition | **Completed** | 已定義 Common Input、Knowledge Boundary、Execution Isolation、Evaluation、Feasibility Criteria；不執行 run。 |
+| P3-E1 | Knowledge & Input Preparation | Pending | 後續另行確認；本輪未製作 Common Input artifact 或 Knowledge Package。 |
+| P3-E2 | Baseline Run | Pending | 尚未執行 A。 |
+| P3-E3 | Knowledge-guided Run | Pending | 尚未執行 B。 |
+| P3-E4 | Comparative Evaluation | Pending | 尚未匿名審查或比較產物。 |
+| P3-E5 | Replication Decision | Pending | 尚未決定 replication。 |
+
+P3-E0 的完整規格、隔離污染檢查、可控制／可記錄／無法完全控制的條件、相同預算與停止規則、Artifact Quality／Design Behavior／Execution Cost 評估，以及尚未決定的實驗條件，均記錄於 [`knowledge-guided-experiment-plan.md`](./knowledge-guided-experiment-plan.md)。完成 P3-E0 後停止，不自動進入 P3-E1。
