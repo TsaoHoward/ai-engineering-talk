@@ -1,0 +1,33 @@
+{
+  "renderer": "Playwright Chromium",
+  "playwrightVersion": "1.59.0 (repo package)",
+  "browserVersion": "147.0.7727.15",
+  "executablePath": "/opt/browsers/chromium-1217/chrome-linux64/chrome",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "deviceScaleFactor": 1,
+  "input": "/work/before.svg",
+  "inputSha256": "e56695089dbde46da272564a66aa8d586dc90d9af01b56f6c91eaeadfca7f43d",
+  "output": "/work/technical-retry.png",
+  "outputSha256": "b8616e2627def87842e71bb14c531b4c70f5936f8143ca9e9116e973ed2514bf",
+  "outputBytes": 15223,
+  "pngDimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "domObservation": {
+    "svg": {
+      "width": "640",
+      "height": "240",
+      "viewBox": "0 0 640 240",
+      "renderedWidth": 640,
+      "renderedHeight": 240
+    },
+    "documentFontsStatus": "loaded",
+    "dejavuSansAvailable": true,
+    "text": "\n  \n    \n      \n    \n  \n  \n  \n  Source\n  \n  \n  \n  Output\n"
+  },
+  "elapsedMs": 471
+}

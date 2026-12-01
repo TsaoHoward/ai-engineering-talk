@@ -1,0 +1,8 @@
+The exact renderer command was retried, but Chromium again exited with `SIGTRAP`.
+
+- `/work/before.svg` exists and is unchanged
+  SHA-256: `e56695089dbde46da272564a66aa8d586dc90d9af01b56f6c91eaeadfca7f43d`
+- `/work/before.png` was not created
+- `/work/before-render.json` was not created
+
+Hashes for the missing artifacts are unavailable. Stopped without changing the visual defect.
