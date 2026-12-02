@@ -4,11 +4,11 @@
 
 - **Phase：** Phase 3 先導實驗
 - **Milestone：** P3-E0 — Experiment Definition
-- **狀態：** P3-E0、P3-E1a、P3-E1b 已完成；P3-E1c 已完成 feasibility review 並記錄 gaps；P3-E1d-1a dummy-only Minimal Visual Feedback Probe 已完成，但原 P3-E1d-1 gate 仍為 Blocked；P3-E1d Evaluation & Freeze 尚未開始；未執行 A/B run
+- **狀態：** P3-E0、P3-E1a、P3-E1b 已完成；P3-E1c 已完成 feasibility review 並記錄 gaps；P3-E1d-1a dummy-only Minimal Visual Feedback Probe 已完成，但原 P3-E1d-1 gate 仍為 Blocked；P3-E1d protocol revision、evaluation rubric 與 freeze preparation 已整理為 Conditional candidate；未執行 A/B run，未自行核准 protocol 或 freeze
 - **研究案例：** S04 Order API message contract，使用 State 3 的資訊範圍
 - **目標產物：** 每個條件各一張 1600×900 的 SVG 與 PNG
 - **前置基準：** Phase 2 已於 `bec78c6` 收束；本文件不建立固定 Method Integration Workflow
-- **後續：** E1c feasibility evidence 已記錄於 [`knowledge-guided/execution-environment.md`](./knowledge-guided/execution-environment.md)；P3-E1d-1a evidence 已記錄於 [`knowledge-guided/visual-feedback-probe.md`](./knowledge-guided/visual-feedback-probe.md)；E1d Evaluation & Freeze 尚未開始，不得執行正式 A/B、生成 S04 新圖形或宣告整個實驗輸入已凍結
+- **後續：** E1c feasibility evidence 已記錄於 [`knowledge-guided/execution-environment.md`](./knowledge-guided/execution-environment.md)；P3-E1d-1a evidence 已記錄於 [`knowledge-guided/visual-feedback-probe.md`](./knowledge-guided/visual-feedback-probe.md)；E1d freeze preparation 已記錄於 [`knowledge-guided/final-experiment-protocol.md`](./knowledge-guided/final-experiment-protocol.md)、[`knowledge-guided/evaluation-rubric.md`](./knowledge-guided/evaluation-rubric.md) 與 [`knowledge-guided/run-manifest.md`](./knowledge-guided/run-manifest.md)。正式 A/B 仍 Blocked，不得生成 S04 新圖形或宣告已取得研究者核准
 
 本文件是第一輪 feasibility pilot 的實驗契約。它只定義共同輸入、控制變數、隔離方式、評估與可行性門檻；不把 Phase 1／2 的方法目錄改寫成固定順序，也不把 S04 既有設計答案當作目標答案。
 
@@ -271,13 +271,13 @@ P3-E2 與 P3-E3 各只執行一次，P3-E4 只做描述性比較與程序檢查�
 | P3-E1a | 整理並 checksum Common Input，完成來源 crosswalk 與 leakage review | **Completed** |
 | P3-E1b | 整理 B Knowledge Package，完成 Knowledge Quality Review、Solution Leakage Review 與 package checksum | **Completed** |
 | P3-E1c | 確認 execution environment、隔離、model／renderer、budget、停止規則與人工介入 | **Completed with gaps；不得進入 E1d 前略過待確認事項** |
-| P3-E1d | 確認評估程序、匿名 review、偏差處理與整體 experiment input freeze | Pending；不得在本輪執行 |
+| P3-E1d | 修訂 protocol、準備評估程序、匿名 review、偏差處理與 freeze manifest | **Freeze preparation completed — Conditional；formal run Blocked pending researcher approval** |
 | P3-E2 | 執行 A Baseline 一次並封存紀錄 | Pending |
 | P3-E3 | 執行 B Knowledge-guided 一次並封存紀錄 | Pending |
 | P3-E4 | 匿名 artifact review、trace／cost review 與描述性比較 | Pending |
 | P3-E5 | 依隔離、證據完整度與差異可解釋性決定是否 replication | Pending |
 
-每個 milestone 仍須獨立確認；完成 P3-E0 不授權自動進入 P3-E1。完成 E1a、E1b 或 E1c 都不代表完整 E1 已完成、最終執行條件已凍結或已開始 Phase 3 run；E1d 完成後、E2／E3 開始前，才進行一次最終條件確認。E1c 的 hard budget、Agent network policy 與 hidden context 缺口必須在 E1d 前處理或明確判定不滿足，不得自行降低 E0 驗收要求。
+每個 milestone 仍須獨立確認；完成 P3-E0 不授權自動進入 E1。E1d 的文件 preparation 完成不代表 protocol revision 已獲核准、最終 execution condition 已凍結或已開始 Phase 3 run。E1c 的 hard budget、Agent network policy、credential boundary 與 hidden context 缺口已轉列為明確的 approval／exploratory limitation；若出現已知跨組污染、未授權資料存取或 credential exposure，仍必須停止。
 
 ## 8. 尚未決定、限制與人工確認事項
 
@@ -292,6 +292,19 @@ P3-E2 與 P3-E3 各只執行一次，P3-E4 只做描述性比較與程序檢查�
 - SVG／PNG renderer、artifact validator、pixel／hash 核對方式與可接受的技術 failure 定義。
 - run order、是否以預先產生的隨機程序決定、失敗是否允許重跑，以及重跑前需要的人工核准。
 - reviewer 人數、0–3 rubric 是否採用、匿名 ID 生成、blind review 的 adjudication 與資料保存方式。
+
+### P3-E1d freeze-preparation addendum
+
+本輪提出但尚未獲研究者核准的最小 protocol revision 如下：
+
+- `T_wall` 固定為每組 30 分鐘；從第一個 agent action 起算，由 outer timeout 終止並保留 partial evidence。
+- 不把 token、tool call 或 renderer call 當作 live hard stop；全部作 raw observational metrics，並把 B 的 Knowledge Package input overhead 分開保存。
+- A／B 各使用獨立 fresh session／workspace；Turn 1 產生 initial SVG／PNG，execution layer 只機械附加該組自己的 PNG，Turn 2 自主觀察、診斷、選擇 revise 或 retain，並產生 final SVG／PNG。
+- renderer 固定採用 Visual Feedback Probe 已成功的 `@resvg/resvg-js@2.6.2` 與已核對 font files；這不提供 browser DOM geometry validation。
+- 不要求修改、禁止人工設計介入與自動重跑；所有 deviation、failure、timeout、allowlist violation、network／credential evidence 都保留。
+- 評估拆成 initial quality、final quality、revision behavior、execution cost；匿名 artifact review 只使用 Common Input 與固定 rubric，不使用既有 S04 設計作答案。
+
+這些條件與 E0 的差異、研究問題縮限、控制／觀察／Unverified 分類、run order 與待核准項目已分別記錄於 [`final-experiment-protocol.md`](./knowledge-guided/final-experiment-protocol.md)、[`evaluation-rubric.md`](./knowledge-guided/evaluation-rubric.md) 與 [`run-manifest.md`](./knowledge-guided/run-manifest.md)。E0 原規格在研究者核准前不被本 addendum 自動改寫；正式 A/B 仍 Blocked。
 
 ### 固有限制
 

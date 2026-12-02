@@ -137,3 +137,19 @@ Package 不只是責任分類或抽象原則：每個主要責任至少包含適
 | `knowledge/verification.md` | `5ad3786d8f2dad7a74523a7ca03e0f5f3b6368a299da5efe611c30491767d7fc` |
 
 這些 hash 是 Knowledge Package 的版本識別，不是整個實驗輸入的 freeze。E1c 尚未確認檔案隔離、model、renderer、budget、人工介入或其他 execution condition；E1d 尚未完成 Evaluation & Freeze。
+
+## P3-E1d package cleanup delta
+
+E1d freeze preparation 移除了 `knowledge/index.md` 中指向本 researcher-only review 的連結；沒有改寫任何方法知識、主題文件或 package 邊界。上表的 `9d519600...` 是 E1b／E1c／E1d-1 執行時的 historical manifest，保留作為當時 evidence。清理後的 current package hash 為：
+
+| File | Current SHA-256 |
+| --- | --- |
+| `knowledge/index.md` | `a9bf7c4f052a44ab75f02e9025e74d30774dc7a015a2234b6be5f3ef9f54f9fd` |
+| `knowledge/semantic.md` | `65a9f6e1edc3e91f475904dc59892ab5125cde8018cb476a1a574565660bfc83` |
+| `knowledge/representation.md` | `b8492bb5bb371072c874549123931a6be97ab800b58d79c851a2e0b758d2aea3` |
+| `knowledge/construction.md` | `113adeccc9ba4ca772e348af8f50171d2daa027394b56191c284221300e8c6d0` |
+| `knowledge/composition.md` | `5e3cc51b3a14aa6e8156239bb12095b15eb5b17b762877c76f8f44b7264df7a1` |
+| `knowledge/sequence.md` | `4e76f3fa54786872c3c5780e239a4430097719d294663c4b0beecf19312e4c0e` |
+| `knowledge/verification.md` | `5ad3786d8f2dad7a74523a7ca03e0f5f3b6368a299da5efe611c30491767d7fc` |
+
+The authoritative current manifest is [`run-manifest.md`](./run-manifest.md). This delta does not change the original Execution Gate decision or authorize a run.

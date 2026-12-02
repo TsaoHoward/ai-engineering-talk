@@ -59,4 +59,4 @@
 
 ## 不包含的內容
 
-本 package 不包含研究案例的實際值、案例物件名稱、既有構圖、座標、尺寸、色彩、字體、連線路徑、既有 SVG／PNG、A/B 預期結果或要求 Agent 重現 Phase 1／2 研究過程。研究者專用的來源、改寫決策、排除項目與 checksum 位於上層 [`knowledge-review.md`](../knowledge-review.md)，不屬於 Agent package。
+本 package 不包含研究案例的實際值、案例物件名稱、既有構圖、座標、尺寸、色彩、字體、連線路徑、既有 SVG／PNG、A/B 預期結果或要求 Agent 重現 Phase 1／2 研究過程。研究者專用的來源、改寫決策、排除項目與 checksum 不隨 Agent package 提供。
