@@ -321,3 +321,15 @@ P3-E2 與 P3-E3 各只執行一次，P3-E4 只做描述性比較與程序檢查�
 ### 需要人工確認
 
 在任何 B／E3 或 E4 開始前，研究者必須重新確認：A／B 的可讀檔案範圍確實足以隔離、兩組工具與 model 設定可重現、package 沒有偷渡 S04 解法、停止條件與人工介入政策可執行、以及匿名 review 的資訊邊界能被遵守。P3-E2 A 已依 approval record 在接受 exploratory limitations 下完成；若後續發現已知跨組污染、未授權資料存取或 credential exposure，必須停止並保留證據。
+
+## P3 Manual pair closeout addendum — 2026-12-02
+
+本 addendum 記錄新 manual exploratory pair 的封存與 E4 preparation，不改寫前述 frozen protocol、evaluation rubric 或原 Execution Gate decision。
+
+- `p3-manual-a` 與 `p3-manual-b` 使用新的 run ID，分別封存完整 input、artifact、renderer report、work log、raw JSONL、runtime manifest 與獨立 validation renders。
+- A 的 observable Turn 2 decision 為 `revise`；B 的第一次 Turn 2 中斷後，依研究者核准以相同 Session 做一次技術性 resume，retry decision 為 `retain`。B 的 interruption evidence 不被覆蓋，retry 不被標為原始 protocol 無偏差完成。
+- Input、Knowledge Package、renderer、font、尺寸、hash alignment 與 fresh-render repeatability 均完成客觀核對；Agent report 的 Node `v24.15.0` 與 prepared manifest 的 `v22.22.0` 不一致，列為 deviation。
+- JSONL 未提供 machine-readable image attachment event；hidden context、完整 OS-level file isolation、network／credential boundary、model／setting、hard timeout 與完整 wall-clock evidence 仍為 Unverified／Unavailable。
+- 四個 artifact 已以隨機匿名 ID 與隨機呈現順序放入 repository 外的 reviewer workspace；Common Input 與 frozen rubric 可見，Knowledge Package、研究文件、raw log、session ID 與 mapping 不可見。未啟動 Reviewer Agent、未評分。
+
+本 addendum 的 closeout、deviation、observable cost、reviewer manifest 與 restricted mapping 分別見 `manual-pair-closeout.md`、`manual-pair-protocol-deviations.md`、`manual-pair-observable-behavior.md` 與 `e4-review-package/`。因此本輪定位為 **exploratory comparison only**；Technical validity 為 **Unverified**、Exploratory comparability 為 **Conditional**、E4 Review Readiness 為 **Conditional**。原 P3-E1d-1 Execution Gate **Blocked**、P3-E2 Baseline 與 P3-E3 Invalid Run 均保留。

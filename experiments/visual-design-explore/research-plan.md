@@ -217,3 +217,25 @@ P3-E3 的 `multi_agent_v1` B run 因 workspace／condition contamination 判定 
 因此本候選若日後被授權，也只能作 exploratory pilot；單一 S04 案例、每條件一次、沒有觀眾／投影／跨案例／replication evidence 的限制仍然存在。若發現輸出落在 workspace 外、跨組污染、未授權資料存取、credential exposure、無法證明同一 Session 附圖，或任何 renderer／input checksum 不符，必須保存 failure evidence 並停止，不自動重跑、不進入 E4。
 
 **本節狀態：Execution method approved — pilot not executed in this turn.**
+
+## 13. P3 Manual A/B Archive Closeout & E4 Review Preparation
+
+本輪只處理新的 manual exploratory pair：`p3-manual-a` 與 `p3-manual-b`。兩者已分別封存於 [`knowledge-guided/runs/p3-manual-a/`](./knowledge-guided/runs/p3-manual-a/) 與 [`knowledge-guided/runs/p3-manual-b/`](./knowledge-guided/runs/p3-manual-b/)；原 P3-E2 Baseline、P3-E3 Invalid Run 與 Execution Gate Blocked 紀錄保留，未納入本輪比較，也未被覆寫。
+
+兩組 artifact-level technical checks 均完成：input／Knowledge Package、renderer／resvg／font checksum、SVG parse、PNG decode、1600×900 尺寸、report hash alignment、fresh-render repeatability 均有紀錄。A 的 initial／final source 與 PNG 不同，observable decision 為 `revise`；B 的 initial／final source 與 PNG 相同，observable retry decision 為 `retain`。B 第一次 Turn 2 中斷、retry、stderr 與 exit code 均分開保存；retry 不被描述為原始兩-turn protocol 無偏差完成。
+
+本輪保留的主要限制包括：Agent renderer reports 使用 Node `v24.15.0`，而 prepared manifest 宣告 `v22.22.0`；supplied JSONL 沒有 machine-readable image attachment event；hidden directory、完整 OS-level isolation、network／credential boundary、model／reasoning／service settings 與完整 wall-clock evidence 未被證明；usage scope 不能確認為 per-turn 或 cumulative。詳見 [`knowledge-guided/manual-pair-protocol-deviations.md`](./knowledge-guided/manual-pair-protocol-deviations.md) 與 [`knowledge-guided/manual-pair-observable-behavior.md`](./knowledge-guided/manual-pair-observable-behavior.md)。
+
+E4 reviewer package 已在研究 repository 外的 `/tmp/p3-e4-reviewer.XrljfY` 準備完成，只包含 Common Input、凍結 evaluation rubric、四個隨機匿名 artifact instances 與 condition-neutral technical facts。研究者專用 mapping 未放入 reviewer workspace；未啟動 Reviewer Agent、未評分、未進行品質或 A/B 優劣判斷。Package 狀態與 mapping 見 [`knowledge-guided/e4-review-package/manifest.md`](./knowledge-guided/e4-review-package/manifest.md) 與 [`knowledge-guided/e4-review-package/anonymous-mapping-restricted.md`](./knowledge-guided/e4-review-package/anonymous-mapping-restricted.md)。
+
+### P3 Manual Closeout Status
+
+| Item | Status | Boundary |
+|---|---|---|
+| Manual A/B archive closeout | **Completed — exploratory only** | 新 run ID；不納入舊 run；不作品質結論 |
+| Technical validity | **Unverified** | Artifact checks pass；runtime、attachment、完整 isolation evidence 不足 |
+| Exploratory comparability | **Conditional** | 同一 manual method／observed runtime，但 B retry 與 isolation/runtime deviations 限制解釋 |
+| E4 reviewer package preparation | **Completed — no reviewer run** | 四個匿名 instances、隨機順序、mapping 分離；B duplicate-content limitation 已記錄 |
+| E4 Review Readiness | **Conditional** | Package 可供研究者審核，但仍受 formal gate 與上述限制約束 |
+
+原 Execution Gate 仍為 **Blocked**；本 closeout 不授權 formal A/B causal claim、E4 scoring 或下一個 execution phase。

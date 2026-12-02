@@ -1,0 +1,28 @@
+{
+  "renderer": "@resvg/resvg-js",
+  "rendererVersion": "2.6.2",
+  "nodeVersion": "v22.22.0",
+  "input": "final.svg",
+  "inputSha256": "89574aa9f543341f324749c02b8832310979232af955b08fba2d4b79b0e96e69",
+  "output": "final-repeat-2.png",
+  "outputSha256": "792ec466267cf73f8717a2e07341256cc3ca4cd7c6cf3892d2328d14f7a776dd",
+  "svgSize": {
+    "width": 1600,
+    "height": 900
+  },
+  "pngSize": {
+    "width": 1600,
+    "height": 900
+  },
+  "fonts": [
+    {
+      "file": "DejaVuSans.ttf",
+      "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    },
+    {
+      "file": "NotoSansSC-Regular.ttf",
+      "sha256": "450625c8d46ab3df97b7904ded955ec2746d17ec76740cb1e91d1ba63a0f89af"
+    }
+  ],
+  "elapsedMs": 111.504
+}

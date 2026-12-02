@@ -1,0 +1,1 @@
+2026-12-02T03:34:20.038788Z ERROR codex_core::session::session: failed to load skill /home/howard/.agents/skills/guidelines/struts-to-spring/SKILL.md: missing YAML frontmatter delimited by ---

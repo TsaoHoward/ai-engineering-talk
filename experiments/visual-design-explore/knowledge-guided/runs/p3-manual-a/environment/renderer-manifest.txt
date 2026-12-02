@@ -1,0 +1,8 @@
+renderer script: fc8c8a58736dcbe3c1095a99f279ebf7846875704cfd100d141fa86cbd2cfd67  renderer/render-minimal-svg.mjs
+DejaVuSans.ttf: ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280  renderer/fonts/DejaVuSans.ttf
+NotoSansSC-Regular.ttf: 450625c8d46ab3df97b7904ded955ec2746d17ec76740cb1e91d1ba63a0f89af  renderer/fonts/NotoSansSC-Regular.ttf
+resvg native binding: 56c967fa1e26484021a1a32d5b4e6b75cfe789ec396d58ec1bb87f4d7e7d39b8  renderer/node_modules/@resvg/resvg-js-linux-x64-gnu/resvgjs.linux-x64-gnu.node
+@resvg/resvg-js: 2.6.2; frozen package digest: 2669617af27d91b0dfc0828cc2190ba87b8d8ea6e4cf08619a23784a2f1d8c95
+Node: v22.22.0
+Canvas: 1600x900
+loadSystemFonts: false

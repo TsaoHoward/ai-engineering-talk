@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      @font-face { font-family: 'DejaVu Sans'; src: url('../renderer/fonts/DejaVuSans.ttf'); }
+      @font-face { font-family: 'Noto Sans SC'; src: url('../renderer/fonts/NotoSansSC-Regular.ttf'); }
+      .sans { font-family: 'DejaVu Sans', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'DejaVu Sans', monospace; }
+      .title { font-size: 31px; font-weight: 700; letter-spacing: 0.2px; }
+      .section { font-size: 12px; font-weight: 700; letter-spacing: 1.7px; }
+      .label { font-size: 11px; font-weight: 700; letter-spacing: 1.1px; }
+      .small { font-size: 12px; }
+      .body { font-size: 14px; }
+      .value { font-size: 16px; font-weight: 700; }
+      .big { font-size: 22px; font-weight: 700; }
+      .muted { fill: #AAB5D1; }
+      .faint { fill: #7180A4; }
+      .white { fill: #F5F7FF; }
+      .cyan { fill: #59D4E8; }
+      .orange { fill: #FFB470; }
+      .green { fill: #76E0B3; }
+      .red { fill: #FF8F8F; }
+      .line { stroke: #3B4D74; stroke-width: 1.5; }
+      .arrow { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrow-shared" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7990C2"/>
+    </marker>
+    <marker id="arrow-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FFB470"/>
+    </marker>
+    <marker id="arrow-project" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#76E0B3"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="900" fill="#0A1020"/>
+  <rect x="0" y="0" width="1600" height="116" fill="#0D1529"/>
+  <line x1="64" y1="116" x2="1536" y2="116" stroke="#2B395D" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="64" y="54" class="sans title white">ONE API ERROR · TWO CONSUMER INTERPRETATIONS</text>
+  <text x="64" y="87" class="sans body muted">The API result stays the same; only the downstream meaning of <tspan class="mono" fill="#D7DEEF">message</tspan> changes.</text>
+  <text x="1536" y="52" text-anchor="end" class="sans label cyan">SYNTHETIC CASE · STATIC CONTRACT TRACE</text>
+  <text x="1536" y="78" text-anchor="end" class="sans small faint">same invalid query · same API error · one existing Consumer</text>
+
+  <!-- Section labels and layer guides -->
+  <text x="64" y="147" class="sans section cyan">01 / INPUT</text>
+  <text x="350" y="147" class="sans section cyan">02 / API ERROR RESPONSES</text>
+  <text x="850" y="147" class="sans section cyan">03 / EXISTING CONSUMER</text>
+  <text x="1220" y="147" class="sans section cyan">04 / CATALOG + OUTCOMES</text>
+  <text x="350" y="169" class="sans small faint">API-layer result · both lanes are HTTP 400 / INVALID_QUERY</text>
+  <text x="850" y="169" class="sans small faint">downstream interpretation · same rule applied separately</text>
+  <line x1="825" y1="132" x2="825" y2="810" stroke="#273757" stroke-width="1" stroke-dasharray="4 8"/>
+  <line x1="1200" y1="132" x2="1200" y2="810" stroke="#273757" stroke-width="1" stroke-dasharray="4 8"/>
+
+  <!-- Shared invalid query card -->
+  <rect x="60" y="270" width="250" height="190" rx="18" fill="#121D36" stroke="#526A9E" stroke-width="1.5"/>
+  <rect x="60" y="270" width="250" height="42" rx="18" fill="#172746"/>
+  <rect x="60" y="294" width="250" height="18" fill="#172746"/>
+  <text x="84" y="297" class="sans label cyan">ONE INVALID QUERY</text>
+  <text x="84" y="348" class="sans small muted">incoming request</text>
+  <text x="84" y="379" class="mono value white">?fromDate=2026-01-01</text>
+  <line x1="84" y1="398" x2="286" y2="398" stroke="#35486E" stroke-width="1"/>
+  <circle cx="91" cy="424" r="4" fill="#FF8F8F"/>
+  <text x="105" y="429" class="sans body red">toDate is missing</text>
+  <text x="84" y="447" class="sans small faint">same input feeds both responses</text>
+
+  <!-- Shared input branch -->
+  <path d="M 310 347 H 326 V 260 H 350" class="arrow" stroke="#7990C2" marker-end="url(#arrow-shared)"/>
+  <path d="M 310 389 H 326 V 560 H 350" class="arrow" stroke="#7990C2" marker-end="url(#arrow-shared)"/>
+  <circle cx="326" cy="347" r="4" fill="#7990C2"/>
+  <text x="318" y="244" text-anchor="end" class="sans label faint">SAME INPUT</text>
+
+  <!-- AI-direct response card -->
+  <rect x="350" y="190" width="450" height="190" rx="18" fill="#121D36" stroke="#A66F55" stroke-width="1.5"/>
+  <rect x="350" y="190" width="450" height="45" rx="18" fill="#2A2030"/>
+  <rect x="350" y="212" width="450" height="23" fill="#2A2030"/>
+  <text x="374" y="219" class="sans label orange">AI-DIRECT RESPONSE</text>
+  <text x="776" y="219" text-anchor="end" class="sans label" fill="#FFCC9A">API ERROR</text>
+  <text x="374" y="257" class="sans label muted">SHARED API ERROR ENVELOPE</text>
+  <rect x="374" y="270" width="92" height="28" rx="7" fill="#1D2B49" stroke="#425A87"/>
+  <text x="420" y="289" text-anchor="middle" class="mono small white">HTTP 400</text>
+  <rect x="474" y="270" width="166" height="28" rx="7" fill="#1D2B49" stroke="#425A87"/>
+  <text x="557" y="289" text-anchor="middle" class="mono small white">code: INVALID_QUERY</text>
+  <rect x="648" y="270" width="89" height="28" rx="7" fill="#1D2B49" stroke="#425A87"/>
+  <text x="692" y="289" text-anchor="middle" class="mono small white">data: null</text>
+  <text x="374" y="321" class="sans label muted">message</text>
+  <rect x="374" y="331" width="402" height="30" rx="7" fill="#34252C" stroke="#9B654F"/>
+  <text x="386" y="352" class="mono" font-size="14" fill="#FFE0BE">fromDate and toDate must be supplied together</text>
+  <text x="374" y="376" class="sans small orange">raw error detail</text>
+  <text x="775" y="376" text-anchor="end" class="sans small red">not a catalog key</text>
+
+  <!-- Project-convention response card -->
+  <rect x="350" y="490" width="450" height="190" rx="18" fill="#121D36" stroke="#4B9D87" stroke-width="1.5"/>
+  <rect x="350" y="490" width="450" height="45" rx="18" fill="#122D32"/>
+  <rect x="350" y="512" width="450" height="23" fill="#122D32"/>
+  <text x="374" y="519" class="sans label green">PROJECT-CONVENTION RESPONSE</text>
+  <text x="776" y="519" text-anchor="end" class="sans label" fill="#A9F1D0">API ERROR</text>
+  <text x="374" y="557" class="sans label muted">SHARED API ERROR ENVELOPE</text>
+  <rect x="374" y="570" width="92" height="28" rx="7" fill="#1D2B49" stroke="#425A87"/>
+  <text x="420" y="589" text-anchor="middle" class="mono small white">HTTP 400</text>
+  <rect x="474" y="570" width="166" height="28" rx="7" fill="#1D2B49" stroke="#425A87"/>
+  <text x="557" y="589" text-anchor="middle" class="mono small white">code: INVALID_QUERY</text>
+  <rect x="648" y="570" width="89" height="28" rx="7" fill="#1D2B49" stroke="#425A87"/>
+  <text x="692" y="589" text-anchor="middle" class="mono small white">data: null</text>
+  <text x="374" y="621" class="sans label muted">message</text>
+  <rect x="374" y="631" width="402" height="30" rx="7" fill="#123A3A" stroke="#4B9D87"/>
+  <text x="386" y="653" class="mono big" fill="#B3F5DD">m0001</text>
+  <text x="374" y="676" class="sans small green">existing message-catalog key</text>
+  <text x="775" y="676" text-anchor="end" class="sans small cyan">recognized by Consumer contract</text>
+
+  <!-- Consumer container -->
+  <rect x="850" y="190" width="330" height="515" rx="18" fill="#0F1B31" stroke="#4773A5" stroke-width="1.5"/>
+  <rect x="850" y="190" width="330" height="70" rx="18" fill="#122844"/>
+  <rect x="850" y="238" width="330" height="22" fill="#122844"/>
+  <text x="875" y="218" class="sans label cyan">ONE EXISTING ERROR CONSUMER</text>
+  <text x="875" y="243" class="sans small muted">same message-code rule, applied separately</text>
+  <rect x="875" y="278" width="280" height="72" rx="11" fill="#142D4C" stroke="#3D78A9"/>
+  <text x="891" y="299" class="sans label cyan">SAME LOOKUP RULE</text>
+  <text x="891" y="325" class="mono value white">message → MESSAGE_CATALOG</text>
+  <text x="891" y="342" class="sans small muted">value is treated as a catalog key</text>
+
+  <!-- Consumer operation: AI lane -->
+  <rect x="875" y="378" width="280" height="106" rx="11" fill="#261F2A" stroke="#A66F55"/>
+  <text x="891" y="400" class="sans label orange">AI-DIRECT LOOKUP</text>
+  <text x="891" y="425" class="mono body white">raw text as key</text>
+  <text x="891" y="454" class="sans value red">MISS · no catalog match</text>
+  <text x="891" y="473" class="sans small muted">same rule; different value</text>
+
+  <!-- Consumer operation: project lane -->
+  <rect x="875" y="542" width="280" height="106" rx="11" fill="#14312F" stroke="#4B9D87"/>
+  <text x="891" y="564" class="sans label green">PROJECT-CONVENTION LOOKUP</text>
+  <text x="891" y="589" class="mono body white">m0001 as key</text>
+  <text x="891" y="618" class="sans value green">HIT · key found</text>
+  <text x="891" y="637" class="sans small muted">same rule; different value</text>
+
+  <!-- Response-to-consumer correspondence -->
+  <path d="M 800 346 C 823 346 827 431 850 431" class="arrow" stroke="#FFB470" marker-end="url(#arrow-ai)"/>
+  <path d="M 800 646 C 823 646 827 595 850 595" class="arrow" stroke="#76E0B3" marker-end="url(#arrow-project)"/>
+  <circle cx="800" cy="346" r="4" fill="#FFB470"/>
+  <circle cx="800" cy="646" r="4" fill="#76E0B3"/>
+
+  <!-- Catalog reference -->
+  <rect x="1220" y="190" width="320" height="100" rx="16" fill="#151F36" stroke="#526A9E" stroke-width="1.5"/>
+  <text x="1242" y="218" class="sans label cyan">MESSAGE_CATALOG</text>
+  <text x="1518" y="218" text-anchor="end" class="sans small faint">shared reference</text>
+  <line x1="1242" y1="231" x2="1518" y2="231" stroke="#35486E"/>
+  <text x="1242" y="260" class="mono value white">m0001</text>
+  <text x="1308" y="260" class="mono body muted">→</text>
+  <text x="1332" y="260" class="sans value white">查詢條件不合法</text>
+  <text x="1242" y="280" class="sans small faint">keys only · raw text is not translated</text>
+
+  <!-- Outcome: AI lane -->
+  <rect x="1220" y="330" width="320" height="166" rx="16" fill="#251D2A" stroke="#A66F55" stroke-width="1.5"/>
+  <text x="1242" y="357" class="sans label orange">AI-DIRECT RESULT</text>
+  <text x="1518" y="357" text-anchor="end" class="sans label red">INCOMPATIBLE</text>
+  <text x="1242" y="393" class="sans big red">Unknown message code</text>
+  <line x1="1242" y1="410" x2="1518" y2="410" stroke="#68475A"/>
+  <text x="1242" y="438" class="sans small muted">no consumed message</text>
+  <rect x="1242" y="450" width="144" height="27" rx="7" fill="#382530" stroke="#9B654F"/>
+  <text x="1314" y="468" text-anchor="middle" class="mono small" fill="#FFD2C0">consumed: null</text>
+
+  <!-- Outcome: project lane -->
+  <rect x="1220" y="545" width="320" height="180" rx="16" fill="#13302F" stroke="#4B9D87" stroke-width="1.5"/>
+  <text x="1242" y="572" class="sans label green" font-size="10px">PROJECT-CONVENTION RESULT</text>
+  <text x="1518" y="572" text-anchor="end" class="sans label green">COMPATIBLE</text>
+  <text x="1242" y="608" class="sans big green">display: 查詢條件不合法</text>
+  <line x1="1242" y1="625" x2="1518" y2="625" stroke="#2D655C"/>
+  <text x="1242" y="653" class="sans small muted">catalog key matched</text>
+  <rect x="1242" y="665" width="126" height="27" rx="7" fill="#17433E" stroke="#4B9D87"/>
+  <text x="1305" y="683" text-anchor="middle" class="mono small" fill="#B3F5DD">key hit: m0001</text>
+  <text x="1518" y="682" text-anchor="end" class="sans small faint">Consumer contract only</text>
+
+  <!-- Consumer-to-outcome correspondence -->
+  <path d="M 1155 431 H 1220" class="arrow" stroke="#FFB470" marker-end="url(#arrow-ai)"/>
+  <path d="M 1155 595 H 1180 V 635 H 1220" class="arrow" stroke="#76E0B3" marker-end="url(#arrow-project)"/>
+
+  <!-- Footer interpretation boundary -->
+  <rect x="60" y="814" width="1480" height="48" rx="12" fill="#101A30" stroke="#2F4168"/>
+  <circle cx="84" cy="838" r="5" fill="#59D4E8"/>
+  <text x="100" y="843" class="sans small muted">SYNTHETIC CASE · “compatible” means compatible with this existing Consumer’s message-code contract only.</text>
+  <text x="1516" y="843" text-anchor="end" class="sans small white">Both API responses remain HTTP 400 / INVALID_QUERY.</text>
+</svg>
