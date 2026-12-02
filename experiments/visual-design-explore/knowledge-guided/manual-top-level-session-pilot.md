@@ -1,11 +1,11 @@
 # Manual top-level Session exploratory pilot
 
-Status: **prepared only; not executed**
+Status: **execution method approved; pilot not executed**
 Prepared after: P3-E3 `multi_agent_v1` workspace-binding failure
 Baseline: `bdb160371af5eda3319a3e7a16296ee42cd8b493`
 Scope: candidate execution-method revision; not a protocol, rubric, or Knowledge Package change
 
-This document defines the minimum operator procedure for a possible manual exploratory pilot. It does not authorize a run. The original E2 A archive and invalid E3 B archive remain unchanged. Do not use `multi_agent_v1` for this pilot.
+This document records the approved minimum operator procedure for a manual exploratory pilot. Approval covers the execution method only; no design run is authorized in this turn. The original E2 A archive and invalid E3 B archive remain unchanged. Do not use `multi_agent_v1` for this pilot.
 
 ## Prepared workspaces
 
@@ -120,4 +120,4 @@ No anonymous quality review, A/B comparison, score, or E4 action is part of this
 
 ## Scope and limitations
 
-This is only a candidate manual execution-method revision after the E3 workspace-binding failure. It does not establish a sandbox, an orchestrator, a native workspace binding, or complete filesystem isolation. A top-level Session's hidden context, actual tool policy, model settings, network behavior, and complete wall-clock/usage evidence may remain Unverified or Unavailable. The resulting work, if later authorized and executed, must remain an exploratory pilot and must not be presented as a formal A/B or gate release without a separate authorization.
+This is the approved manual execution-method revision after the E3 workspace-binding failure. It does not establish a sandbox, an orchestrator, a native workspace binding, or complete filesystem isolation. A top-level Session's hidden context, actual tool policy, model settings, network behavior, and complete wall-clock/usage evidence may remain Unverified or Unavailable. If later executed, the resulting work must remain an exploratory pilot and must not be presented as a formal A/B or gate release without separate authorization.

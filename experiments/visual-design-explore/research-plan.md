@@ -198,14 +198,14 @@ P3-E0 的完整規格、隔離污染檢查、可控制／可記錄／無法完�
 | Evaluation preparation | **Deferred to E4** | initial／final quality、revision behavior、execution cost 分開，匿名 0–3 rubric 與 evidence boundary 保留；本輪不執行 reviewer、評分或比較。 |
 | Formal A/B authorization | **Blocked** | 原 E1d-1 Gate 必須保留；完整 isolation、Agent network deny、credential boundary、hidden context／model comparability 與 protocol revision approval 尚未成立。 |
 
-## 12. P3-E3 執行方式修訂候選（人工 top-level Session exploratory pilot）
+## 12. P3-E3 執行方式修訂（人工 top-level Session exploratory pilot；方法已核准，尚未執行）
 
-P3-E3 的 `multi_agent_v1` B run 因 workspace／condition contamination 判定 technical failure／invalid，既有 A archive 與 invalid B archive 均保留；failure diagnosis 見 [`knowledge-guided/runs/p3-e3-b/failure-diagnosis.md`](./knowledge-guided/runs/p3-e3-b/failure-diagnosis.md)。本項只記錄執行方式修訂候選，不把候選當成已完成的實驗或新的 execution gate。
+P3-E3 的 `multi_agent_v1` B run 因 workspace／condition contamination 判定 technical failure／invalid，既有 A archive 與 invalid B archive 均保留；failure diagnosis 見 [`knowledge-guided/runs/p3-e3-b/failure-diagnosis.md`](./knowledge-guided/runs/p3-e3-b/failure-diagnosis.md)。本項記錄已核准的執行方式修訂，不把方法核准當成已完成的實驗或新的 execution gate。
 
 ### 修訂候選
 
 - 停止使用 `multi_agent_v1` 作為本輪設計實驗的執行機制。
-- 改以人工啟動兩個獨立、頂層、fresh Codex Session 的 exploratory pilot；每個 Session 由 controller 在送出 frozen initial prompt 前，核對絕對 workspace、`pwd`、input manifest、renderer／font checksum 與空白 output。
+- 已核准改以人工啟動兩個獨立、頂層、fresh Codex Session 的 exploratory pilot；每個 Session 由 controller 在送出 frozen initial prompt 前，核對絕對 workspace、`pwd`、input manifest、renderer／font checksum 與空白 output。
 - A／B workspace 已在研究 repository 外準備，但本項只完成 preparation，沒有啟動 Session、沒有執行 A/B，也沒有開始 E4。操作文件見 [`knowledge-guided/manual-top-level-session-pilot.md`](./knowledge-guided/manual-top-level-session-pilot.md)。
 - 只保留既有 Common Input、共用 prompt、resvg runtime、固定字體與七份已凍結 Knowledge Package；不修改設計任務、Knowledge Package 或評估標準。
 - Turn 2 若日後獲得獨立授權，只能把該 workspace 自己產生的 `initial.png` 機械式附加到同一個 top-level Session，再送出 frozen feedback prompt；不能補充缺陷描述、分數、方法建議或另一組資訊。
@@ -216,4 +216,4 @@ P3-E3 的 `multi_agent_v1` B run 因 workspace／condition contamination 判定 
 
 因此本候選若日後被授權，也只能作 exploratory pilot；單一 S04 案例、每條件一次、沒有觀眾／投影／跨案例／replication evidence 的限制仍然存在。若發現輸出落在 workspace 外、跨組污染、未授權資料存取、credential exposure、無法證明同一 Session 附圖，或任何 renderer／input checksum 不符，必須保存 failure evidence 並停止，不自動重跑、不進入 E4。
 
-**本節狀態：Preparation recorded — execution not authorized.**
+**本節狀態：Execution method approved — pilot not executed in this turn.**
