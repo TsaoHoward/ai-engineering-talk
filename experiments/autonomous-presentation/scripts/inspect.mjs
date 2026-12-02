@@ -1,10 +1,9 @@
-import { mkdir, readFile } from 'node:fs/promises'
-import { watch } from 'node:fs'
+import { mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import readline from 'node:readline/promises'
 import { stdin, stdout } from 'node:process'
 import { chromium } from 'playwright-chromium'
-import postcss from 'postcss'
+import { findActiveSlide } from './active-slide.mjs'
 
 const args = process.argv.slice(2)
 const valueAfter = flag => {
@@ -14,9 +13,6 @@ const valueAfter = flag => {
 const baseUrl = (valueAfter('--url') || process.env.SLIDEV_URL || 'http://127.0.0.1:3030').replace(/\/$/, '')
 const initialSlide = Number(valueAfter('--slide') || 1)
 const debugDir = '/tmp/slidev-debug'
-const sourceStyleId = 'codex-slidev-source-styles'
-const useSourceStyleShim = !args.includes('--no-style-shim')
-let sourceRuleLines = new Map()
 const ruleProperties = new Set([
   'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'color',
   'display', 'position', 'width', 'height', 'min-width', 'max-width', 'top', 'right',
@@ -47,115 +43,42 @@ cdp.on('CSS.styleSheetAdded', ({ header }) => styleSheets.set(header.styleSheetI
 await cdp.send('DOM.enable')
 await cdp.send('CSS.enable')
 
-function splitSelectors(selectorText) {
-  const selectors = []
-  let current = ''
-  let depth = 0
-  let quote
-  for (const character of selectorText) {
-    if (quote) {
-      current += character
-      if (character === quote) quote = undefined
-    } else if (character === '"' || character === "'") {
-      quote = character
-      current += character
-    } else if (character === '(' || character === '[') {
-      depth++
-      current += character
-    } else if (character === ')' || character === ']') {
-      depth--
-      current += character
-    } else if (character === ',' && depth === 0) {
-      selectors.push(current.trim())
-      current = ''
-    } else {
-      current += character
-    }
-  }
-  if (current.trim()) selectors.push(current.trim())
-  return selectors
-}
-
-function inspectorCss(source) {
-  const match = source.match(/<style global>\s*([\s\S]*?)\s*<\/style>/)
-  if (!match) throw new Error('Could not find the deck <style global> block in slides.md.')
-  const sourceStart = source.slice(0, source.indexOf(match[1])).split('\n').length
-  const root = postcss.parse(match[1], { from: 'slides.md <style global>' })
-  const globalSelectors = new Set(['html.dark', 'section.slidev-page', '.slidev-page', '.slidev-layout', '.slidev-slide-content'])
-  sourceRuleLines = new Map()
-  root.walkRules(rule => {
-    const sourceLine = sourceStart + (rule.source?.start.line || 1) - 1
-    rule.selectors = splitSelectors(rule.selector).map(selector => {
-      const scoped = selector === ':root' || globalSelectors.has(selector) ? selector : `.slidev-layout ${selector}`
-      sourceRuleLines.set(scoped, sourceLine)
-      return scoped
-    })
-  })
-  return `${root.toString()}\n/*# sourceURL=slides.md?inspector */`
-}
-
-async function refreshInspectorStyles() {
-  const source = await readFile('slides.md', 'utf8')
-  const css = inspectorCss(source)
-  await page.evaluate(({ id, text }) => {
-    document.getElementById(id)?.remove()
-    const style = document.createElement('style')
-    style.id = id
-    style.dataset.source = 'slides.md <style global> (development inspector)'
-    style.textContent = text
-    document.head.insertBefore(style, document.head.firstChild)
-  }, { id: sourceStyleId, text: css })
-  console.log('Refreshed the inspector copy of slides.md styles.')
-}
-
-let styleRefreshTimer
-const sourceWatcher = useSourceStyleShim ? watch('.', (event, filename) => {
-  if (String(filename) !== 'slides.md') return
-  clearTimeout(styleRefreshTimer)
-  styleRefreshTimer = setTimeout(() => {
-    refreshInspectorStyles().catch(error => console.error(`Style refresh failed: ${error.message}`))
-  }, 150)
-}) : undefined
-
-async function currentSlide() {
+async function activeSlideState() {
   const url = new URL(page.url())
   const routeNumber = url.pathname.match(/\/(\d+)\/?$/)?.[1] || url.hash.match(/\/(\d+)\/?$/)?.[1]
-  if (routeNumber) return Number(routeNumber)
-  return page.locator('.slide').evaluateAll(elements => {
-    const active = elements.find(element => {
-      const rect = element.getBoundingClientRect()
-      return rect.width > 0 && rect.height > 0
-    })
-    return Number(active?.querySelector('.page')?.textContent.match(/\d+/)?.[0] || 1)
-  })
+  if (!routeNumber) throw new Error(`Could not determine the requested slide from ${page.url()}.`)
+  const expected = Number(routeNumber)
+  const deadline = Date.now() + 15000
+  let result
+  do {
+    result = await page.evaluate(findActiveSlide, expected)
+    if (result.ok) return result
+    await page.waitForTimeout(75)
+  } while (Date.now() < deadline)
+  throw new Error(result.error || `Could not resolve the active slide ${expected}.`)
 }
 
-async function activeSlideIndex() {
-  const slideNumber = await currentSlide()
-  return page.locator('.slide').evaluateAll((elements, number) => elements.findIndex(element => {
-    const pageLabel = element.querySelector('.page')?.textContent || ''
-    const renderedNumber = Number(pageLabel.match(/\d+/)?.[0])
-    const rect = element.getBoundingClientRect()
-    return renderedNumber === number && rect.width > 0 && rect.height > 0
-  }), slideNumber)
+async function currentSlide() {
+  return (await activeSlideState()).activeSlide
 }
 
 async function activeSlide() {
-  const index = await activeSlideIndex()
-  if (index < 0) throw new Error(`Slide ${await currentSlide()} is not visible at the current route.`)
-  return page.locator('.slide').nth(index)
+  const state = await activeSlideState()
+  return page.locator('.slide').nth(state.activeIndex)
 }
 
 async function goToSlide(slide) {
   if (!Number.isInteger(slide) || slide < 1) throw new Error('Slide number must be a positive integer.')
   await page.goto(`${baseUrl}/${slide}`, { waitUntil: 'domcontentloaded' })
-  await page.waitForFunction(number => [...document.querySelectorAll('.slide')].some(element => {
-    const pageLabel = element.querySelector('.page')?.textContent || ''
-    const rect = element.getBoundingClientRect()
-    return Number(pageLabel.match(/\d+/)?.[0]) === number && rect.width > 0 && rect.height > 0
-  }), slide, { timeout: 15000 })
-  if (useSourceStyleShim) await refreshInspectorStyles()
-  await page.locator('.slide').nth(await activeSlideIndex()).evaluate(element => element.getBoundingClientRect().width)
+  const deadline = Date.now() + 15000
+  let result
+  do {
+    result = await page.evaluate(findActiveSlide, slide)
+    if (result.ok) break
+    await page.waitForTimeout(75)
+  } while (Date.now() < deadline)
+  if (!result?.ok) throw new Error(result?.error || `Could not resolve active slide ${slide}.`)
+  await page.evaluate(() => document.fonts.ready.then(() => true))
   console.log(`Opened slide ${slide}: ${page.url()}`)
 }
 
@@ -285,7 +208,7 @@ async function textLines(selector) {
 async function matchedRules(selector) {
   const { root } = await cdp.send('DOM.getDocument', { depth: -1, pierce: true })
   const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '.slide' })
-  const index = await activeSlideIndex()
+  const index = (await activeSlideState()).activeIndex
   const slideNodeId = nodeIds[index]
   if (!slideNodeId) throw new Error(`Could not resolve the active slide node for slide ${await currentSlide()}.`)
   let nodeId = slideNodeId
@@ -293,17 +216,26 @@ async function matchedRules(selector) {
   if (!nodeId) throw new Error(`No element matched ${selector} on slide ${await currentSlide()}.`)
   const matched = await cdp.send('CSS.getMatchedStylesForNode', { nodeId })
   const sheetIds = [...new Set((matched.matchedCSSRules || []).map(({ rule }) => rule.styleSheetId).filter(Boolean))]
-  const inspectorSheetIds = new Set()
-  await Promise.all(sheetIds.map(async styleSheetId => {
-    try {
-      const { text } = await cdp.send('CSS.getStyleSheetText', { styleSheetId })
-      if (text.includes('sourceURL=slides.md?inspector')) inspectorSheetIds.add(styleSheetId)
-    } catch {}
-  }))
+  const sheetSources = new Map(await Promise.all(sheetIds.map(async styleSheetId => {
+    const header = styleSheets.get(styleSheetId)
+    if (header?.sourceURL) return [styleSheetId, header.sourceURL]
+    if (header?.ownerNode) {
+      try {
+        const { node } = await cdp.send('DOM.describeNode', { backendNodeId: header.ownerNode })
+        const attributes = Object.fromEntries(Array.from({ length: (node.attributes || []).length / 2 }, (_, index) => [
+          node.attributes[index * 2],
+          node.attributes[index * 2 + 1],
+        ]))
+        if (attributes['data-vite-dev-id']) return [styleSheetId, attributes['data-vite-dev-id']]
+        if (attributes.href) return [styleSheetId, attributes.href]
+      }
+      catch {}
+    }
+    return [styleSheetId, styleSheetId]
+  })))
   const rules = (matched.matchedCSSRules || []).map(({ rule, matchingSelectors = [] }, cascadeIndex) => {
     const selectors = rule.selectorList?.selectors || []
     const header = styleSheets.get(rule.styleSheetId)
-    const fromInspector = inspectorSheetIds.has(rule.styleSheetId) || header?.sourceURL?.includes('slides.md?inspector')
     const declarations = (rule.style?.cssProperties || [])
       .filter(property => property.name && (ruleProperties.has(property.name) || property.important))
       .map(property => ({ name: property.name, value: property.value, important: Boolean(property.important), active: property.active }))
@@ -320,12 +252,8 @@ async function matchedRules(selector) {
         return { text, specificity: specificity(text) }
       }),
       origin: rule.origin,
-      source: fromInspector
-        ? 'slides.md <style global> (development inspector)'
-        : (header?.sourceURL || rule.styleSheetId || rule.origin),
-      line: fromInspector
-        ? (sourceRuleLines.get(selectors[matchingSelectors[0]]?.text) || undefined)
-        : (rule.selectorList?.range ? rule.selectorList.range.startLine + 1 : undefined),
+      source: sheetSources.get(rule.styleSheetId) || header?.sourceURL || rule.styleSheetId || rule.origin,
+      line: rule.selectorList?.range ? rule.selectorList.range.startLine + 1 : undefined,
       declarations: uniqueDeclarations,
     }
   }).filter(rule => rule.declarations.length)
@@ -334,7 +262,6 @@ async function matchedRules(selector) {
 
 function help() {
   console.log(`Slidev visual inspector — one persistent Chromium page connected to ${baseUrl}
-Launch option: --no-style-shim for a built preview that already includes deck CSS.
 Commands:
   slide N                  open a slide by number in this browser session
   shot [path]              capture the current 1920×1080 viewport (default /tmp/slidev-debug/slide-N.png)
@@ -387,8 +314,6 @@ try {
   }
   rl.close()
 } finally {
-  sourceWatcher?.close()
-  clearTimeout(styleRefreshTimer)
   await context.close()
   await browser.close()
 }
