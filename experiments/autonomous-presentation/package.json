@@ -1,0 +1,20 @@
+{
+  "name": "autonomous-presentation-experiment",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "dev:hash": "slidev --router-mode hash",
+    "build": "slidev build",
+    "export:pdf": "slidev export --output dist/autonomous-presentation.pdf",
+    "export:png": "npm run build && node scripts/render.mjs && node scripts/contact-sheet.mjs",
+    "qa:render": "npm run build && node scripts/qa.mjs"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.1.0",
+    "vue": "3.5.33"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.59.0"
+  }
+}
