@@ -1,6 +1,6 @@
 # E4 Anonymous Reviewer Package Manifest
 
-Status: prepared only; no Reviewer Agent started and no score collected.
+Status: reviewer run completed; anonymous outputs and execution evidence archived.
 
 ## Reviewer workspace
 
@@ -37,3 +37,16 @@ Two of the four artifacts have identical SVG and PNG bytes. They remain separate
 ## Metadata screening
 
 The four SVG files were scanned for research/session/condition/workspace labels and contain no such metadata or comments. PNG files were copied as derived review instances and contain no readable source-path or session marker in the available string scan. Original artifacts remain in their run archives unchanged.
+
+## Review closeout
+
+- Reviewer execution completed in the workspace listed above, using the
+  registered anonymous order.
+- The three reviewer outputs and raw JSONL/stderr are preserved with the
+  package and evidence files in
+  [`../e4-review-archive/`](../e4-review-archive/).
+- The archive preserves the reviewer result as received: 24 rubric cells,
+  23 scores of 3, one score of 2, total 71/72. No rubric change or re-score
+  was performed.
+- The restricted researcher mapping remains outside the reviewer workspace
+  and is not copied into the anonymous archive.

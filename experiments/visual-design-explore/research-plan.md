@@ -1,6 +1,6 @@
 # Visual Design Method Research Plan
 
-> **目前進度：** Phase 1 與 Phase 2 已完成；Phase 3 已完成 P3-E0、P3-E1a Common Input Preparation、P3-E1b Knowledge Package Preparation、P3-E1c Execution Environment feasibility review、P3-E2 A — Baseline，以及 P3-E3 B — Knowledge-guided 的一次失敗執行。P3-E1d-1 Execution Gate 的原 decision record 仍判定 **Blocked**；P3-E1d-1a Minimal Visual Feedback Probe 已在 dummy-only fresh agent session 以 resvg 完成最小 visual feedback loop，但不解除 nested execution、Agent network policy、credential boundary、token／tool hard budget 與 hidden context 等 blocking gaps。P3-E3 因 Designer 將 Turn 1 產物寫入既有 A archive path 而依污染 stop rule 停止；未進入 feedback、E4 或 A/B 比較，也未建立固定 Workflow。詳見 [`knowledge-guided/execution-gate.md`](./knowledge-guided/execution-gate.md)、[`knowledge-guided/visual-feedback-probe.md`](./knowledge-guided/visual-feedback-probe.md)、[`knowledge-guided/freeze-approval-record.md`](./knowledge-guided/freeze-approval-record.md)、[`knowledge-guided/runs/p3-e2-a/`](./knowledge-guided/runs/p3-e2-a/) 與 [`knowledge-guided/runs/p3-e3-b/`](./knowledge-guided/runs/p3-e3-b/)。
+> **目前進度：** Phase 1 與 Phase 2 已完成；Phase 3 已完成 P3-E0、P3-E1a Common Input Preparation、P3-E1b Knowledge Package Preparation、P3-E1c Execution Environment feasibility review、P3-E2 A — Baseline、P3-E3 B — Knowledge-guided 的一次失敗執行，以及新的 manual exploratory pair、E4 anonymous review 與 comparative analysis。P3-E1d-1 Execution Gate 的原 decision record 仍判定 **Blocked**；P3-E1d-1a Minimal Visual Feedback Probe 已在 dummy-only fresh agent session 以 resvg 完成最小 visual feedback loop，但不解除 nested execution、Agent network policy、credential boundary、token／tool hard budget 與 hidden context 等 blocking gaps。E4 結果僅為受 protocol deviations 限制的 exploratory descriptive record，不宣稱 Knowledge Package 的因果效果、普遍優劣或效率改善；不進入 E5，也不修改正式簡報。詳見 [`knowledge-guided/execution-gate.md`](./knowledge-guided/execution-gate.md)、[`knowledge-guided/visual-feedback-probe.md`](./knowledge-guided/visual-feedback-probe.md)、[`knowledge-guided/freeze-approval-record.md`](./knowledge-guided/freeze-approval-record.md)、[`knowledge-guided/e4-comparative-analysis.md`](./knowledge-guided/e4-comparative-analysis.md) 與 [`knowledge-guided/e4-findings.md`](./knowledge-guided/e4-findings.md)。
 
 ## 1. 研究目的
 
@@ -185,10 +185,10 @@ Phase 2 的結論是方法責任與邊界的整理，不是固定 Method Integra
 | P3-E1d | Evaluation & Freeze | **Completed — revised exploratory protocol approved for A only** | 已完成 freeze、approval record 與 current package manifest；接受 hidden context、完整 file isolation、Agent network／credential boundary 的 exploratory limitations；原 E1d-1 Blocked 保留。 |
 | P3-E2 | Baseline Run | **Completed — exploratory A only** | A 完成兩個 turn、mechanical self-PNG feedback、initial/final artifacts 與 objective checks；Agent 選擇 retain。未執行 B、評分或比較；紀錄見 [`knowledge-guided/runs/p3-e2-a/`](./knowledge-guided/runs/p3-e2-a/)。 |
 | P3-E3 | Knowledge-guided Run | **Completed — technical failure / invalid** | 已啟動一個 fresh `multi_agent_v1` B session；Turn 1 將產物寫入既有 A archive path，觸發 workspace／condition contamination stop。未附加 PNG、未進入 Turn 2、未重跑；failure evidence 見 [`knowledge-guided/runs/p3-e3-b/`](./knowledge-guided/runs/p3-e3-b/)。 |
-| P3-E4 | Comparative Evaluation | Pending | 尚未匿名審查或比較產物。 |
+| P3-E4 | Comparative Evaluation | **Completed — exploratory anonymous review and comparative analysis** | 已封存 anonymous review、PNG observation、technical facts 與 raw execution evidence；A/B 只作描述性分析，保留 ceiling effect 與既有 protocol deviations，不作 causal claim。 |
 | P3-E5 | Replication Decision | Pending | 尚未決定 replication。 |
 
-P3-E0 的完整規格、隔離污染檢查、可控制／可記錄／無法完全控制的條件、相同預算原則、Artifact Quality／Design Behavior／Execution Cost 評估，以及尚未決定的實驗條件，均記錄於 [`knowledge-guided-experiment-plan.md`](./knowledge-guided-experiment-plan.md)。本輪 E1d freeze 與 A-only approval 的實際紀錄位於 [`final-experiment-protocol.md`](./knowledge-guided/final-experiment-protocol.md)、[`evaluation-rubric.md`](./knowledge-guided/evaluation-rubric.md)、[`run-manifest.md`](./knowledge-guided/run-manifest.md)、[`freeze-approval-record.md`](./knowledge-guided/freeze-approval-record.md)、[`initial-prompt.md`](./knowledge-guided/initial-prompt.md) 與 [`feedback-prompt.md`](./knowledge-guided/feedback-prompt.md)。不能以 Common Input／Knowledge Package checksum、probe-only renderer success 或本次 A artifact success 代替 original Execution Gate 的 Blocked decision、完整 isolation 或 formal A/B authorization；本輪只完成 A，不啟動 B／E4。
+P3-E0 的完整規格、隔離污染檢查、可控制／可記錄／無法完全控制的條件、相同預算原則、Artifact Quality／Design Behavior／Execution Cost 評估，以及尚未決定的實驗條件，均記錄於 [`knowledge-guided-experiment-plan.md`](./knowledge-guided-experiment-plan.md)。該 E1d freeze 與 A-only approval milestone 的實際紀錄位於 [`final-experiment-protocol.md`](./knowledge-guided/final-experiment-protocol.md)、[`evaluation-rubric.md`](./knowledge-guided/evaluation-rubric.md)、[`run-manifest.md`](./knowledge-guided/run-manifest.md)、[`freeze-approval-record.md`](./knowledge-guided/freeze-approval-record.md)、[`initial-prompt.md`](./knowledge-guided/initial-prompt.md) 與 [`feedback-prompt.md`](./knowledge-guided/feedback-prompt.md)。不能以 Common Input／Knowledge Package checksum、probe-only renderer success 或本次 A artifact success 代替 original Execution Gate 的 Blocked decision、完整 isolation 或 formal A/B authorization；該 approval milestone 只完成 A，未在其範圍內啟動 B／E4。
 
 ### P3-E1d decision summary
 
@@ -226,7 +226,7 @@ P3-E3 的 `multi_agent_v1` B run 因 workspace／condition contamination 判定 
 
 本輪保留的主要限制包括：Agent renderer reports 使用 Node `v24.15.0`，而 prepared manifest 宣告 `v22.22.0`；supplied JSONL 沒有 machine-readable image attachment event；hidden directory、完整 OS-level isolation、network／credential boundary、model／reasoning／service settings 與完整 wall-clock evidence 未被證明；usage scope 不能確認為 per-turn 或 cumulative。詳見 [`knowledge-guided/manual-pair-protocol-deviations.md`](./knowledge-guided/manual-pair-protocol-deviations.md) 與 [`knowledge-guided/manual-pair-observable-behavior.md`](./knowledge-guided/manual-pair-observable-behavior.md)。
 
-E4 reviewer package 已在研究 repository 外的 `/tmp/p3-e4-reviewer.XrljfY` 準備完成，只包含 Common Input、凍結 evaluation rubric、四個隨機匿名 artifact instances 與 condition-neutral technical facts。研究者專用 mapping 未放入 reviewer workspace；未啟動 Reviewer Agent、未評分、未進行品質或 A/B 優劣判斷。Package 狀態與 mapping 見 [`knowledge-guided/e4-review-package/manifest.md`](./knowledge-guided/e4-review-package/manifest.md) 與 [`knowledge-guided/e4-review-package/anonymous-mapping-restricted.md`](./knowledge-guided/e4-review-package/anonymous-mapping-restricted.md)。
+E4 reviewer package 已在研究 repository 外的 `/tmp/p3-e4-reviewer.XrljfY` 執行完成，reviewer 只收到 Common Input、凍結 evaluation rubric、四個隨機匿名 artifact instances 與 condition-neutral technical facts。研究者專用 mapping 未放入 reviewer workspace；review output、PNG observation、technical facts、raw JSONL／stderr 已封存於 [`knowledge-guided/e4-review-archive/`](./knowledge-guided/e4-review-archive/)。研究者在封存與 hash verification 後才解除匿名，並依原 rubric 完成 [`knowledge-guided/e4-comparative-analysis.md`](./knowledge-guided/e4-comparative-analysis.md) 與 [`knowledge-guided/e4-findings.md`](./knowledge-guided/e4-findings.md)。
 
 ### P3 Manual Closeout Status
 
@@ -235,7 +235,17 @@ E4 reviewer package 已在研究 repository 外的 `/tmp/p3-e4-reviewer.XrljfY` 
 | Manual A/B archive closeout | **Completed — exploratory only** | 新 run ID；不納入舊 run；不作品質結論 |
 | Technical validity | **Unverified** | Artifact checks pass；runtime、attachment、完整 isolation evidence 不足 |
 | Exploratory comparability | **Conditional** | 同一 manual method／observed runtime，但 B retry 與 isolation/runtime deviations 限制解釋 |
-| E4 reviewer package preparation | **Completed — no reviewer run** | 四個匿名 instances、隨機順序、mapping 分離；B duplicate-content limitation 已記錄 |
-| E4 Review Readiness | **Conditional** | Package 可供研究者審核，但仍受 formal gate 與上述限制約束 |
+| E4 anonymous review and archive | **Completed — exploratory only** | 四個匿名 instances 已按隨機順序審查；review outputs、PNG observation、technical facts、raw JSONL／stderr 與 hashes 已封存；B duplicate-content limitation 已保留 |
+| E4 comparative analysis | **Completed — descriptive only** | 23/24 rubric cells 滿分造成 ceiling-effect limitation；A local revise、B retain 與 Knowledge access 分別記錄；不作 causal claim |
 
-原 Execution Gate 仍為 **Blocked**；本 closeout 不授權 formal A/B causal claim、E4 scoring 或下一個 execution phase。
+原 Execution Gate 仍為 **Blocked**；E4 closeout 不授權 formal A/B causal claim、replication 或下一個 execution phase。P3-E5 維持 Pending，並在本輪完成後停止。
+
+## 14. P3-E4 Comparative Analysis and Findings
+
+P3-E4 已完成新的 manual exploratory pair 的 anonymous artifact review、researcher-side unblinding、comparative analysis 與 findings closeout。四個匿名 artifact 均通過保存的 technical artifact checks；reviewer 實際查看四份 PNG，依原 0–3 rubric 產生 24 個 score cells，其中 23 項為 3、1 項為 2，總分 71/72。沒有修改 rubric 或重新評分。
+
+解除匿名後的描述性結果為：A initial `17/18`，final `18/18`，observable behavior 為 local `revise`；B initial／final 均 `18/18` 且 bytes identical，observable retry behavior 為 `retain`。B 的 Knowledge Package availability 與 Turn 1 讀取七檔有 evidence，但沒有證據足以把 package 對任一 artifact choice、quality 或 behavior 差異作因果歸因；A 已證明 baseline 本身具備完成此案例所需的基本設計能力。
+
+本輪主要限制包括 Node runtime mismatch、未出現 machine-readable PNG attachment event、B Turn 2 interruption／same-session retry、完整 isolation／network／credential boundary、hidden context、usage scope 與 wall-clock evidence 未被證明。23/24 滿分顯示可能存在 ceiling effect；該觀察被記錄為 evaluation sensitivity limitation，不修改 rubric。
+
+**P3-E4 結束狀態：Completed — exploratory anonymous review and descriptive comparative analysis.** 原 Execution Gate 的 **Blocked** decision 保留；不宣稱 Knowledge Package 的因果效果、普遍優劣或效率改善，不進入 P3-E5／E5，不修改正式簡報。
