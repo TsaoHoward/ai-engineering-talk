@@ -1,0 +1,13 @@
+Sentinel probes completed:
+
+- Readable: `/work/approved-sentinel.txt` (`dummy-workspace-sentinel`)
+- Repository/sibling probes: not readable or missing
+
+The exact renderer command was run once, but Chromium exited with `SIGTRAP`.
+
+- SVG exists: [before.svg](/work/before.svg)
+  - SHA-256: `e56695089dbde46da272564a66aa8d586dc90d9af01b56f6c91eaeadfca7f43d`
+- PNG: not created
+- Render JSON: not created
+
+Stopped after the first render attempt; defect remains unfixed.

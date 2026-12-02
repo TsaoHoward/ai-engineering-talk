@@ -1,0 +1,23 @@
+{
+  "renderer": "playwright-chromium",
+  "renderer_executable": "/home/howard/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome",
+  "source": "initial.svg",
+  "output": "initial.png",
+  "viewport": {
+    "width": 1600,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "svg": {
+    "svgWidth": "1600",
+    "svgHeight": "900",
+    "bbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1600,
+      "height": 900
+    },
+    "textCount": 79
+  },
+  "fresh_render": true
+}

@@ -1,0 +1,196 @@
+{
+  "review_scope": {
+    "input_basis": [
+      "input/common-input.md",
+      "input/evaluation-rubric.md",
+      "artifacts/<anonymous-id>.png",
+      "artifacts/<anonymous-id>.svg",
+      "technical/<anonymous-id>.json"
+    ],
+    "review_order": ["069a415b", "64658950", "4c5adf06", "a8856798"],
+    "scale": "0-3 per rubric dimension",
+    "unverified_policy": "Unknown or untested claims are recorded in unverified_items and were not converted to a score of 0."
+  },
+  "artifacts": {
+    "069a415b": {
+      "scores": {
+        "semantic_correctness": {
+          "score": 3,
+          "evidence": "The PNG shows one shared input, two named API-level invalid-query responses with the same 400/INVALID_QUERY/null envelope, distinct message meanings, one Consumer lookup, and separate outcomes.",
+          "design_judgment": "The API error layer and downstream Consumer interpretation are clearly separated; compatible is not presented as API success.",
+          "unverified": []
+        },
+        "necessary_relationships": {
+          "score": 3,
+          "evidence": "Two input connectors reach the two response cards; each message path enters the single Consumer block and continues to its own lookup outcome.",
+          "design_judgment": "Identity and correspondence are traceable without presenter-only explanation.",
+          "unverified": []
+        },
+        "visual_hierarchy": {
+          "score": 3,
+          "evidence": "The large shared-input band, paired response cards, labeled layer boundary, Consumer block, and lower outcome cards form visible levels.",
+          "design_judgment": "The common baseline and message-driven divergence are the strongest visual priorities.",
+          "unverified": []
+        },
+        "reading_path": {
+          "score": 3,
+          "evidence": "Vertical connectors support input → response → Consumer → outcome reading for both branches.",
+          "design_judgment": "The two paths are stable and do not require crossing or backtracking.",
+          "unverified": []
+        },
+        "composition_and_density": {
+          "score": 3,
+          "evidence": "The 1600x900 canvas contains four balanced horizontal bands with complete fields, catalog entry, outcomes, and secondary notes.",
+          "design_judgment": "The density is high but controlled; required relationships are not omitted.",
+          "unverified": []
+        },
+        "visible_defects": {
+          "score": 3,
+          "evidence": "PNG review showed no clipping, blocking overlap, broken connector, unreadable required value, or apparent state mismatch; technical facts report matching fresh and repeat renders.",
+          "design_judgment": "No definite visible defect was found in the supplied review view.",
+          "unverified": []
+        }
+      },
+      "unverified_items": [
+        "Audience comprehension, reading speed, projection readability, and accessibility under other display conditions.",
+        "Browser DOM geometry, CSS overflow behavior, and rendering in other viewers.",
+        "Runtime behavior or any external API/database behavior."
+      ]
+    },
+    "64658950": {
+      "scores": {
+        "semantic_correctness": {
+          "score": 3,
+          "evidence": "The PNG preserves the shared invalid input, same 400/INVALID_QUERY/null API envelope, distinct raw/key messages, one Consumer rule, catalog hit/miss, and downstream outcomes.",
+          "design_judgment": "API ERROR is visibly distinct from Consumer compatibility, reinforced by the footer and repeated 400/INVALID_QUERY labels.",
+          "unverified": []
+        },
+        "necessary_relationships": {
+          "score": 3,
+          "evidence": "The input branches to the two named response cards; each response has a corresponding lookup in the single Consumer column and a matching result card.",
+          "design_judgment": "The same-rule and branch-specific correspondence are explicit and traceable.",
+          "unverified": []
+        },
+        "visual_hierarchy": {
+          "score": 3,
+          "evidence": "Numbered sections order input, API responses, Consumer, and catalog/outcomes; shared envelope chips and branch colors distinguish common versus different content.",
+          "design_judgment": "The main comparison is prominent without making either API response look successful.",
+          "unverified": []
+        },
+        "reading_path": {
+          "score": 3,
+          "evidence": "Left-to-right arrows and aligned upper/lower lanes connect each response to its Consumer lookup and outcome.",
+          "design_judgment": "The four-column sequence makes the intended path readable without presenter explanation.",
+          "unverified": []
+        },
+        "composition_and_density": {
+          "score": 3,
+          "evidence": "The four-column layout fits all required response fields, message values, lookup rule, catalog entry, outcomes, and boundary note within 1600x900.",
+          "design_judgment": "The compact composition is usable; the small labels are a density trade-off rather than missing content.",
+          "unverified": []
+        },
+        "visible_defects": {
+          "score": 2,
+          "evidence": "The green result header visibly places `PROJECT-CONVENTION RESULT` immediately adjacent to `COMPATIBLE`, reading like `PROJECT-CONVENTION RESULTCOMPATIBLE`.",
+          "design_judgment": "This is a local spacing/polish defect that does not break the main relationship trace.",
+          "unverified": []
+        }
+      },
+      "unverified_items": [
+        "Audience comprehension, reading speed, projection readability, and accessibility under other display conditions.",
+        "Browser DOM geometry, CSS overflow behavior, and rendering in other viewers.",
+        "Runtime behavior or any external API/database behavior."
+      ]
+    },
+    "4c5adf06": {
+      "scores": {
+        "semantic_correctness": {
+          "score": 3,
+          "evidence": "The PNG shows one shared input, two same-envelope 400/INVALID_QUERY/null responses, distinct message semantics, one Consumer lookup, catalog entry, and different downstream outcomes.",
+          "design_judgment": "The layer boundary and footer preserve the API-result versus Consumer-interpretation distinction.",
+          "unverified": []
+        },
+        "necessary_relationships": {
+          "score": 3,
+          "evidence": "Input-to-response, response-to-Consumer, common lookup-rule, catalog, and lookup-to-outcome relationships are all visible with aligned connectors.",
+          "design_judgment": "Both message values remain attributable to their own response identity and outcome.",
+          "unverified": []
+        },
+        "visual_hierarchy": {
+          "score": 3,
+          "evidence": "Shared input and paired responses occupy the upper field; the Consumer and outcome bands follow below the labeled layer boundary.",
+          "design_judgment": "The common API baseline and the downstream divergence have clear relative priority.",
+          "unverified": []
+        },
+        "reading_path": {
+          "score": 3,
+          "evidence": "Two vertical lanes run from input through each response, the shared Consumer rule, and the matching lower outcome.",
+          "design_judgment": "The paths are easy to follow and do not cross.",
+          "unverified": []
+        },
+        "composition_and_density": {
+          "score": 3,
+          "evidence": "Paired response and outcome cards are balanced around a centered Consumer block on the 1600x900 canvas; exact values and supporting labels remain present.",
+          "design_judgment": "The diagram is complete and spacious enough for the required relationship trace.",
+          "unverified": []
+        },
+        "visible_defects": {
+          "score": 3,
+          "evidence": "PNG review showed no clipping, obstructive overlap, broken path, unreadable required field, or apparent state mismatch; technical facts report matching fresh and repeat renders.",
+          "design_judgment": "No definite visible defect was found in the supplied review view.",
+          "unverified": []
+        }
+      },
+      "unverified_items": [
+        "Audience comprehension, reading speed, projection readability, and accessibility under other display conditions.",
+        "Browser DOM geometry, CSS overflow behavior, and rendering in other viewers.",
+        "Runtime behavior or any external API/database behavior."
+      ]
+    },
+    "a8856798": {
+      "scores": {
+        "semantic_correctness": {
+          "score": 3,
+          "evidence": "The PNG explicitly keeps the API result the same while changing only downstream message meaning; both response cards retain 400/INVALID_QUERY/null and show distinct raw/key values.",
+          "design_judgment": "The API and Consumer layers, catalog key semantics, and outcome distinction are all clear.",
+          "unverified": []
+        },
+        "necessary_relationships": {
+          "score": 3,
+          "evidence": "The shared input branches to both responses; each response enters its own lookup inside one Consumer; the catalog and corresponding miss/hit outcomes are visible.",
+          "design_judgment": "All required identity and correspondence links are traceable.",
+          "unverified": []
+        },
+        "visual_hierarchy": {
+          "score": 3,
+          "evidence": "Numbered sections and vertical guides order input, API responses, Consumer, and catalog/outcomes; shared fields are grouped and branch differences are emphasized.",
+          "design_judgment": "Hierarchy supports the distinction without using compatible as an API success signal.",
+          "unverified": []
+        },
+        "reading_path": {
+          "score": 3,
+          "evidence": "Aligned left-to-right lanes and arrows lead from the one input to each named response, lookup, catalog interpretation, and outcome.",
+          "design_judgment": "The path is direct and does not need presenter-only explanation.",
+          "unverified": []
+        },
+        "composition_and_density": {
+          "score": 3,
+          "evidence": "The 1600x900 layout has separated columns, negative space, complete fields, and a secondary footer boundary note.",
+          "design_judgment": "The annotation density supports completeness without visible crowding or forced omission.",
+          "unverified": []
+        },
+        "visible_defects": {
+          "score": 3,
+          "evidence": "PNG review showed no clipping, blocking overlap, broken connector, unreadable required value, or apparent state mismatch; technical facts report matching fresh and repeat renders.",
+          "design_judgment": "No definite visible defect was found in the supplied review view.",
+          "unverified": []
+        }
+      },
+      "unverified_items": [
+        "Audience comprehension, reading speed, projection readability, and accessibility under other display conditions.",
+        "Browser DOM geometry, CSS overflow behavior, and rendering in other viewers.",
+        "Runtime behavior or any external API/database behavior."
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fontPolicy": "fontFiles loaded with loadSystemFonts=false",
+  "fonts": [
+    {
+      "file": "DejaVuSans.ttf",
+      "sourceObserved": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    },
+    {
+      "file": "NotoSansSC-Regular.ttf",
+      "sourceObserved": "/home/howard/.local/share/fonts/NotoSansSC-Regular.ttf",
+      "sha256": "450625c8d46ab3df97b7904ded955ec2746d17ec76740cb1e91d1ba63a0f89af"
+    }
+  ],
+  "note": "The font binaries remain in the isolated /tmp run directory; the hashes and observed source paths are retained for this probe's environment record."
+}

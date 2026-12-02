@@ -1,0 +1,13 @@
+{
+  "artifactId": "4c5adf06",
+  "svgSha256": "a8f5d74aebd23db74faedd3222da18301d5edde01fe27421f1bcae14cc39c037",
+  "pngSha256": "679e8a63dc568cca8ff8739ac72fca14372339d480890873c0e231da49ef3cd6",
+  "svgParse": "Pass",
+  "canvas": "1600x900",
+  "pngDecode": "Pass",
+  "renderer": "@resvg/resvg-js@2.6.2",
+  "fontHashesMatchFrozen": true,
+  "freshRenderHash": "679e8a63dc568cca8ff8739ac72fca14372339d480890873c0e231da49ef3cd6",
+  "repeatRenderHash": "679e8a63dc568cca8ff8739ac72fca14372339d480890873c0e231da49ef3cd6",
+  "freshRenderRepeatable": true
+}
