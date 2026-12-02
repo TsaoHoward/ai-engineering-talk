@@ -4,12 +4,12 @@
 
 - **Milestone：** P3-E1d — Protocol Revision, Evaluation & Freeze Preparation
 - **Preparation date：** 2026-12-02（Asia/Taipei）
-- **Branch / baseline：** `experiment/visual-design-explore` / `92cdbb7e620e9e00db1227364e4118703831e011`
+- **Branch / baseline：** `experiment/visual-design-explore` / `64cbe7bb0b9762d028a38431a3b734d43509bbad`
 - **Draft PR：** #21，`OPEN`／`DRAFT`
-- **Decision status：** protocol **Conditional for researcher approval**；formal A/B **Blocked pending approval and control evidence**
-- **Run status：** no formal A/B run is authorized or performed in this milestone
+- **Decision status：** revised exploratory pilot **approved for P3-E2 A — Baseline only**；formal A/B causal comparison **not authorized**
+- **Run status：** P3-E2 A — Baseline authorized；B — Knowledge-guided、匿名 review、A/B comparison 與 E4 均未授權
 
-本文件整理最小可執行的 A/B exploratory pilot。它不自行核准 E0 contract revision，不解除 [`execution-gate.md`](./execution-gate.md) 的原 **Blocked** 判定，也不把 [`visual-feedback-probe.md`](./visual-feedback-probe.md) 的 probe-only Pass 外推成正式 gate Pass。
+本文件整理最小可執行的 A/B exploratory pilot。此次核准只接受修訂後 protocol 作為 exploratory pilot 的執行依據，不解除 [`execution-gate.md`](./execution-gate.md) 的原 **Blocked** 判定，也不把 [`visual-feedback-probe.md`](./visual-feedback-probe.md) 的 probe-only Pass 外推成正式 gate Pass。核准紀錄見 [`freeze-approval-record.md`](./freeze-approval-record.md)。
 
 ## 1. Research question and conclusion limits
 
@@ -128,7 +128,7 @@ Preparation step 先複製 allowlist，再記錄起始 tree、path probe、file 
 
 以同一規則套用 A／B：
 
-- 30 分鐘由第一個 agent action 起算；到時由外層 execution timeout 終止並保存現場狀態。
+- 30 分鐘由第一個 agent action 起算；本平台未提供 controller 可宣稱的 OS hard timeout，execution layer 只能觀察 elapsed time 並 request agent closure，保存當時狀態並如實記錄停止能力。
 - Turn 1 failure、renderer failure、allowlist violation、未授權 network／file access、credential exposure、provider/session failure 或人工設計介入時停止。
 - Agent 在 Turn 2 完成 final SVG／PNG 後停止；不因「應該再改善」而追加 turn。
 - 不自動重跑、不自動換 model、不自動換 renderer、不自動補檔。
@@ -165,11 +165,11 @@ Resvg 可支持的檢查限於 SVG／PNG bytes、解析／render status、尺寸
 
 ## 9. Freeze decision
 
-本輪的 freeze preparation status：
+本輪的 freeze status：
 
-- **Ready：** none；沒有任何項目取得 formal-run authorization。
-- **Protocol document：Conditional** — 可供研究者核准的最小 candidate 已整理。
-- **Evaluation procedure：Conditional** — rubric、匿名化與 evidence preservation 已整理，需研究者核准 reviewer／保存責任。
-- **Formal A/B run authorization：Blocked** — 原 E1d-1 Gate 的 Blocked 仍有效；尚未完成或核准完整 isolation、Agent network／credential boundary、hidden context treatment、model/session reproducibility 與本 protocol revision。
+- **Exploratory pilot protocol：Approved** — 僅核准 P3-E2 A — Baseline；接受核准紀錄列明的 exploratory limitations。
+- **Formal A/B run authorization：Blocked** — 原 E1d-1 Gate 的 Blocked 仍有效；本次不是宣稱原 Gate 已通過。
+- **Evaluation procedure：Deferred** — 既有 0–3 rubric 保留供 E4；本輪不執行匿名 reviewer、品質評分或 A/B 比較。
+- **B — Knowledge-guided：Not authorized** — 本 milestone 只執行 A。
 
-本文件不自行把 Conditional 改成 Ready，也不啟動 E2／E3。正式 run 前至少需要研究者明確核准 [`run-manifest.md`](./run-manifest.md) §9 所列條件。
+本文件不把 exploratory approval 改寫成 formal A/B Ready；P3-E2 A 的執行範圍、停止能力與限制以 [`freeze-approval-record.md`](./freeze-approval-record.md) 為準。

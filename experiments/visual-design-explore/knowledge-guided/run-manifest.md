@@ -3,13 +3,13 @@
 ## 1. Manifest status
 
 - **Milestone：** P3-E1d — Protocol Revision, Evaluation & Freeze Preparation
-- **Status：** prepared, not approved; no formal run performed
-- **Branch / preflight HEAD：** `experiment/visual-design-explore` / `92cdbb7e620e9e00db1227364e4118703831e011`
+- **Status：** frozen; P3-E2 A — Baseline approved and executed under the revised exploratory protocol
+- **Branch / preflight HEAD：** `experiment/visual-design-explore` / `64cbe7bb0b9762d028a38431a3b734d43509bbad`
 - **Draft PR：** #21，`OPEN`／`DRAFT`
 - **Original Execution Gate：** `P3-E1d-1 Blocked` remains in force
 - **Visual Feedback Probe：** Pass only for the dummy resvg probe environment; not a formal gate release
 
-本 manifest 是正式 run 前的 frozen-candidate record。研究者核准前，所有項目都只是 proposed／pending approval，不得用本文件啟動 E2／E3。
+本 manifest 保存 frozen inputs、P3-E2 A 的執行紀錄與限制。原 P3-E1d-1 Execution Gate 的 **Blocked** 紀錄仍保留；本次是核准修訂後的 exploratory protocol，不是宣稱原 Gate 已通過。
 
 ## 2. Common Input manifest
 
@@ -35,7 +35,7 @@ B receives exactly these seven files and no researcher-only review or other rese
 | `knowledge/sequence.md` | `4e76f3fa54786872c3c5780e239a4430097719d294663c4b0beecf19312e4c0e` |
 | `knowledge/verification.md` | `5ad3786d8f2dad7a74523a7ca03e0f5f3b6368a299da5efe611c30491767d7fc` |
 
-The final `index.md` hash must replace the placeholder before approval. The historical E1b hash remains in the researcher record as historical evidence; it is not the current package hash after cleanup.
+The current `index.md` hash above is the verified frozen hash; no checksum placeholder remains. The historical E1b hash remains in the researcher record as historical evidence and is not the current package hash after cleanup.
 
 ## 4. Shared prompt manifest
 
@@ -67,9 +67,9 @@ These values are the candidate freeze and require researcher confirmation at pre
 
 | Item | Candidate value | Evidence / status |
 | --- | --- | --- |
-| Model request | `gpt-5.6-luna` | observed in E1c; alias is not immutable revision |
-| Reasoning effort | `xhigh` | observed in E1c |
-| Service tier | `priority` | observed in E1c; confirm for both |
+| Model request | inherited current platform model; exact alias not exposed to the controller | prior `gpt-5.6-luna` is historical smoke evidence only and is not assumed here |
+| Reasoning effort | inherited current platform setting; exact value not exposed to the controller | not inferred from the prior CLI smoke |
+| Service tier | inherited current platform setting; exact value not exposed to the controller | not inferred from the prior CLI smoke |
 | Sampling seed | unavailable | **Unverified**; do not claim deterministic sampling |
 | Session | fresh, no `resume`／`fork` | must record session ID and start event |
 | Tool surface | same allowlisted command／renderer path for A／B | snapshot required; MCP inventory must be explicit |
@@ -108,11 +108,13 @@ There is no automatic rerun, condition swap, human design repair, or mid-run pro
 | model／renderer／font／prompt mismatch | stop before next turn or next run | snapshot diff and deviation decision |
 | provider/session failure | preserve run; no automatic rerun | exit status, event log, new-run approval if any |
 
-Token, tool call and renderer call counts are recorded as observational metrics. They are not hard stop conditions in this candidate because E1c found no CLI-native hard token/tool stop. A live guard can be used only after separate researcher approval and must be identical for A／B.
+Token, tool call and renderer call counts are recorded as observational metrics and are not hard stop conditions. This platform does not expose an OS-level hard timeout for a spawned agent to the controller; the execution layer records elapsed time and can request agent closure at 30 minutes, but that is a controller-level stop request and is not reported as a hard stop.
 
 ## 9. Pre-run researcher approval checklist
 
 Formal A/B remains **Blocked** until each item is explicitly approved or marked with an accepted exploratory limitation:
+
+本節刻意保留為 formal A/B gate checklist。P3-E2 A 的 exploratory approval 與已接受限制不把下列項目改標為 formal Pass；具體 scope 以 [`freeze-approval-record.md`](./freeze-approval-record.md) 為準。
 
 - [ ] protocol revision in `final-experiment-protocol.md` is approved;
 - [ ] Common Input and current package hashes are rechecked;
@@ -127,6 +129,12 @@ Formal A/B remains **Blocked** until each item is explicitly approved or marked 
 - [ ] anonymous reviewer, evidence custodian and artifact retention path are approved;
 - [ ] original `P3-E1d-1 Blocked` record is retained and not superseded by probe-only Pass.
 
-## 10. Decision
+## 10. Freeze approval and execution scope
 
-**Ready：none；Conditional for freeze review；Blocked for formal run.** This manifest is complete enough for a researcher to approve, reject or revise the candidate. It does not itself authorize execution.
+- Revised exploratory protocol approved for **A — Baseline only**; the approval record is [`freeze-approval-record.md`](./freeze-approval-record.md).
+- The original `P3-E1d-1 Blocked` record remains authoritative for formal A/B authorization.
+- B, anonymous review, A/B comparison and E4 are outside this run and remain unauthorized.
+
+## 11. Decision
+
+**Exploratory A approved；formal A/B remains Blocked.** This manifest does not authorize B, anonymous review or causal comparison.
