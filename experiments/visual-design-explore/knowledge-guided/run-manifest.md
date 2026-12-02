@@ -138,3 +138,19 @@ Formal A/B remains **Blocked** until each item is explicitly approved or marked 
 ## 11. Decision
 
 **Exploratory A approved；formal A/B remains Blocked.** This manifest does not authorize B, anonymous review or causal comparison.
+
+## 12. P3-E3 B execution addendum — 2026-12-02
+
+The P3-E3 task instruction separately authorized one B — Knowledge-guided run while retaining the exploratory limitations above. This addendum preserves the preceding freeze state and records the actual execution outcome.
+
+| Item | Result |
+| --- | --- |
+| Run | `p3-e3-b` |
+| Session | `01a23484-81b9-7c22-a228-8e3bc60a6947`; fresh `multi_agent_v1`; `fork_context=false` |
+| Treatment input | Seven frozen Knowledge Package files; checksums matched this manifest |
+| Turn 1 | Technical failure: agent reported artifacts under `runs/p3-e2-a/output/` |
+| Feedback / Turn 2 | Not attempted; same-session PNG attachment was not performed |
+| Stop rule | Workspace/condition contamination; no rerun |
+| Archive | [`runs/p3-e3-b/`](./runs/p3-e3-b/) |
+
+The partial files were preserved as failure evidence and are not valid B artifacts. This outcome does not authorize E4, scoring, comparison, or a replication.

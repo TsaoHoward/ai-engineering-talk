@@ -51,3 +51,9 @@ The A workspace contains only `input/{common-input.md,initial-prompt.md,feedback
 The run stops on a Turn 1 renderer failure or missing pair, failed same-session image attachment, allowlist violation, unauthorized file/network access, credential exposure, provider/session failure, or any human design intervention. Partial evidence is retained and no automatic rerun is allowed. If the 30-minute controller observation boundary is reached, the controller requests closure and preserves state; the record must report the actual closure result and any limitation rather than calling it a hard timeout.
 
 This approval does not authorize scoring. The existing 0–3 rubric remains reserved for an independent fresh reviewer in E4.
+
+## P3-E3 execution authorization addendum — 2026-12-02
+
+The current run instruction separately authorized **B — Knowledge-guided Run** for P3-E3, using the E2-approved exploratory protocol and its actual execution limitations. This addendum is append-only: it does not rewrite the historical E2 A-only approval, does not release the original formal A/B gate, and does not authorize E4 or scoring.
+
+The authorization was limited to one fresh `multi_agent_v1` Designer session with `fork_context=false`, the frozen shared prompts, the same Common Input/renderer/runtime/font conditions, and exactly the seven frozen Knowledge Package files. The run stopped before feedback because the Designer reported its Turn 1 files under the existing A archive path. That contamination is recorded in [`runs/p3-e3-b/`](./runs/p3-e3-b/); no B result was accepted.

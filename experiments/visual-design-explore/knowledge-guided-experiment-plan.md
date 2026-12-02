@@ -4,11 +4,11 @@
 
 - **Phase：** Phase 3 先導實驗
 - **Milestone：** P3-E0 — Experiment Definition
-- **狀態：** P3-E0、P3-E1a、P3-E1b、P3-E1c 已完成；P3-E1d-1a dummy-only Minimal Visual Feedback Probe 已完成，但原 P3-E1d-1 gate 仍為 Blocked；修訂後 exploratory protocol 已核准給 P3-E2 A — Baseline，A 已完成一次；B、匿名 review 與 A/B comparison 未授權
+- **狀態：** P3-E0、P3-E1a、P3-E1b、P3-E1c 已完成；P3-E1d-1a dummy-only Minimal Visual Feedback Probe 已完成，但原 P3-E1d-1 gate 仍為 Blocked；P3-E2 A — Baseline 已完成一次；P3-E3 B — Knowledge-guided 已嘗試一次但因 workspace／condition contamination technical failure 停止；未進入匿名 review、A/B comparison 或 E4
 - **研究案例：** S04 Order API message contract，使用 State 3 的資訊範圍
 - **目標產物：** 每個條件各一張 1600×900 的 SVG 與 PNG
 - **前置基準：** Phase 2 已於 `bec78c6` 收束；本文件不建立固定 Method Integration Workflow
-- **後續：** E1c feasibility evidence 已記錄於 [`knowledge-guided/execution-environment.md`](./knowledge-guided/execution-environment.md)；P3-E1d-1a evidence 已記錄於 [`knowledge-guided/visual-feedback-probe.md`](./knowledge-guided/visual-feedback-probe.md)；freeze／approval 與 A run 已記錄於 [`knowledge-guided/final-experiment-protocol.md`](./knowledge-guided/final-experiment-protocol.md)、[`knowledge-guided/evaluation-rubric.md`](./knowledge-guided/evaluation-rubric.md)、[`knowledge-guided/run-manifest.md`](./knowledge-guided/run-manifest.md)、[`knowledge-guided/freeze-approval-record.md`](./knowledge-guided/freeze-approval-record.md) 與 [`knowledge-guided/runs/p3-e2-a/`](./knowledge-guided/runs/p3-e2-a/)。正式 A/B 與 E4 仍 Blocked／未授權，不得把 A-only observation 宣稱為因果比較或方法有效
+- **後續：** E1c feasibility evidence 已記錄於 [`knowledge-guided/execution-environment.md`](./knowledge-guided/execution-environment.md)；P3-E1d-1a evidence 已記錄於 [`knowledge-guided/visual-feedback-probe.md`](./knowledge-guided/visual-feedback-probe.md)；freeze／approval、A run 與 P3-E3 B failure 已記錄於 [`knowledge-guided/final-experiment-protocol.md`](./knowledge-guided/final-experiment-protocol.md)、[`knowledge-guided/evaluation-rubric.md`](./knowledge-guided/evaluation-rubric.md)、[`knowledge-guided/run-manifest.md`](./knowledge-guided/run-manifest.md)、[`knowledge-guided/freeze-approval-record.md`](./knowledge-guided/freeze-approval-record.md)、[`knowledge-guided/runs/p3-e2-a/`](./knowledge-guided/runs/p3-e2-a/) 與 [`knowledge-guided/runs/p3-e3-b/`](./knowledge-guided/runs/p3-e3-b/)。P3-E3 因 workspace contamination technical failure 停止；未進入 E4，不得宣稱已有 B artifact、A/B 比較或方法效益
 
 本文件是第一輪 feasibility pilot 的實驗契約。它只定義共同輸入、控制變數、隔離方式、評估與可行性門檻；不把 Phase 1／2 的方法目錄改寫成固定順序，也不把 S04 既有設計答案當作目標答案。
 
@@ -273,11 +273,15 @@ P3-E2 與 P3-E3 各只執行一次，P3-E4 只做描述性比較與程序檢查�
 | P3-E1c | 確認 execution environment、隔離、model／renderer、budget、停止規則與人工介入 | **Completed with gaps；不得進入 E1d 前略過待確認事項** |
 | P3-E1d | 修訂 protocol、準備評估程序、匿名 review、偏差處理與 freeze manifest | **Completed — revised exploratory protocol approved for A only；formal A/B remains Blocked** |
 | P3-E2 | 執行 A Baseline 一次並封存紀錄 | **Completed — A-only exploratory run** |
-| P3-E3 | 執行 B Knowledge-guided 一次並封存紀錄 | Pending |
+| P3-E3 | 執行 B Knowledge-guided 一次並封存紀錄 | **Completed — technical failure / invalid; stopped before feedback** |
 | P3-E4 | 匿名 artifact review、trace／cost review 與描述性比較 | Pending |
 | P3-E5 | 依隔離、證據完整度與差異可解釋性決定是否 replication | Pending |
 
-每個 milestone 仍須獨立確認；完成 P3-E0 不授權自動進入 E1。此次 approval 只核准修訂後 exploratory protocol 的 P3-E2 A；不解除原 E1d-1 Blocked、不授權 B 或 E4。E1c 的 hard budget、Agent network policy、credential boundary 與 hidden context 缺口已轉列為明確的 exploratory limitation；若出現已知跨組污染、未授權資料存取或 credential exposure，仍必須停止。
+每個 milestone 仍須獨立確認；完成 P3-E0 不授權自動進入 E1。此次 approval 只核准修訂後 exploratory protocol 的 P3-E2 A；不解除原 E1d-1 Blocked、不授權 E4。E1c 的 hard budget、Agent network policy、credential boundary 與 hidden context 缺口已轉列為明確的 exploratory limitation；若出現已知跨組污染、未授權資料存取或 credential exposure，仍必須停止。
+
+### P3-E3 execution closeout
+
+本次 B run 依當前執行指示獲得單次授權，沿用 E2 的 Common Input、shared prompts、renderer/runtime/font、fresh-session、兩 turn 與 30 分鐘 observation boundary。Controller 準備了獨立 B temporary workspace 與七份 Knowledge Package，但 `multi_agent_v1` Designer 的 Turn 1 completion 指向既有 A archive path，形成明確 workspace／condition contamination。依 stop rule 立即停止；未附加 PNG、未執行 feedback turn、未做 rerun，也未進行品質或 A/B 比較。完整 failure evidence 見 [`knowledge-guided/runs/p3-e3-b/`](./knowledge-guided/runs/p3-e3-b/)。
 
 ## 8. 尚未決定、限制與人工確認事項
 

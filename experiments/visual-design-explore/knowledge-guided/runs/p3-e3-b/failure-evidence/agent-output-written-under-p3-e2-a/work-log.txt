@@ -1,0 +1,8 @@
+Initial static visual completed.
+
+- Source: initial.svg
+- Render: initial.png
+- Canvas: 1600 x 900
+- Renderer: Playwright Chromium, deviceScaleFactor 1
+- Design structure: shared input/API envelope -> two named response lanes -> one shared Consumer catalog rule -> aligned miss/hit outcomes
+- Final visual check: source and PNG refreshed together after the last layout adjustment.

@@ -173,3 +173,7 @@ Resvg 可支持的檢查限於 SVG／PNG bytes、解析／render status、尺寸
 - **B — Knowledge-guided：Not authorized** — 本 milestone 只執行 A。
 
 本文件不把 exploratory approval 改寫成 formal A/B Ready；P3-E2 A 的執行範圍、停止能力與限制以 [`freeze-approval-record.md`](./freeze-approval-record.md) 為準。
+
+## P3-E3 execution addendum — 2026-12-02
+
+The current P3-E3 instruction authorized one B — Knowledge-guided execution under the E2-approved exploratory protocol and limitations. This is an execution addendum, not a protocol rewrite or formal A/B gate release. The run stopped before mechanical feedback because the fresh Designer reported Turn 1 artifacts under the existing A archive path. The failure and preserved evidence are recorded in [`runs/p3-e3-b/`](./runs/p3-e3-b/); no final B artifact, comparison, score, or E4 activity is claimed.
