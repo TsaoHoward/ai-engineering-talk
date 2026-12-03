@@ -252,7 +252,14 @@ fonts:
 <div class="slide">
   <div class="topline"><div class="eyebrow">chapter 04 / dependency</div><div class="page">22 / 32</div></div>
   <div class="section-title"><h2>Whole Picture 不只是記順序，而是理解依賴</h2><p class="dek">一個 response contract，會同時牽動 API、Consumer 與測試。</p></div>
-  <div class="dep-map"><div class="dep-node contract"><strong>response contract</strong><span>data shape / consumer expectation</span></div><div class="dep-node api"><strong>API design</strong><span>envelope + status</span></div><div class="dep-node consumer"><strong>front-end consumer</strong><span>data.items / totalCount</span></div><div class="dep-node test"><strong>verification</strong><span>same query, same expectation</span></div><div class="dep-line one"></div><div class="dep-line two"></div><div class="dep-line three"></div><div class="dep-caption">概念依賴圖；只把案例中已驗證的 response shape 標出。</div></div>
+  <div class="dep-map">
+    <div class="dep-node contract"><strong>response contract</strong><span>data shape / consumer expectation</span></div>
+    <div class="dep-bus" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="dep-node api"><strong>API design</strong><span>envelope + status</span></div>
+    <div class="dep-node consumer"><strong>front-end consumer</strong><span>data.items / totalCount</span></div>
+    <div class="dep-node test"><strong>verification</strong><span>same query, same expectation</span></div>
+    <div class="dep-caption">概念依賴圖；只把案例中已驗證的 response shape 標出。</div>
+  </div>
   <div class="verdict">測試不是流程終點：如果 Consumer 讀不到資料，回饋會要求我們回到設計與契約。</div>
   <div class="footer"><span class="micro">case fact: browser test compares both variants and consumer outcome</span><span class="micro">dependency before schedule</span></div>
 </div>

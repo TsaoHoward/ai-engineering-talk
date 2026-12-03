@@ -58,6 +58,7 @@ section {
 
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: 51px; line-height: 1.05; letter-spacing: -.055em; }
+.slide h1 { line-height: 1.2; }
 h2 { font-size: 35px; line-height: 1.08; letter-spacing: -.045em; }
 h3 { font-size: 20px; line-height: 1.15; }
 .dek { color: var(--muted); font-size: 19px; line-height: 1.45; }
@@ -150,7 +151,7 @@ h3 { font-size: 20px; line-height: 1.15; }
 .node strong { display: block; font-size: 16px; }
 .node span { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; }
 .arrow { color: var(--yellow); font-size: 24px; }
-.path-note { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.path-note { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .note-card { padding: 14px 16px; border-left: 3px solid var(--blue); background: rgba(140,184,255,.08); color: var(--muted); font-size: 15px; line-height: 1.4; }
 .note-card strong { color: var(--ink); }
 
@@ -270,19 +271,19 @@ h3 { font-size: 20px; line-height: 1.15; }
 .sdlc-step span { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
 .sdlc-note { margin-top: 36px; padding: 15px 18px; border-left: 3px solid var(--blue); color: var(--muted); background: rgba(140,184,255,.07); font-size: 16px; }
 
-.dep-map { position: relative; height: 315px; margin-top: 23px; }
-.dep-node { position: absolute; padding: 15px 18px; border: 1px solid var(--line); background: var(--panel); min-width: 160px; }
+.dep-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 23px; }
+.dep-node { position: relative; margin-inline: 12px; padding: 15px 18px; border: 1px solid var(--line); background: var(--panel); min-width: 0; }
 .dep-node strong { font-size: 15px; }
 .dep-node span { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; }
-.dep-node.contract { left: 38%; top: 8px; border-color: var(--yellow); }
-.dep-node.api { left: 8%; top: 142px; }
-.dep-node.consumer { left: 39%; top: 220px; border-color: var(--mint); }
-.dep-node.test { right: 8%; top: 142px; }
-.dep-line { position: absolute; background: var(--yellow); height: 1px; transform-origin: left center; opacity: .8; }
-.dep-line.one { left: 33%; top: 92px; width: 145px; transform: rotate(27deg); }
-.dep-line.two { left: 49%; top: 95px; width: 142px; transform: rotate(153deg); }
-.dep-line.three { left: 48%; top: 106px; height: 126px; width: 1px; transform: none; background: var(--mint); }
-.dep-caption { position: absolute; right: 0; top: 15px; color: var(--faint); font: 11px/1.4 'IBM Plex Mono', monospace; max-width: 180px; }
+.dep-node.contract { grid-column: 1 / -1; justify-self: center; width: max-content; max-width: 100%; margin: 0; border-color: var(--yellow); }
+.dep-node.contract::after { content: ''; position: absolute; top: 100%; left: 50%; width: 1px; height: 13px; background: var(--yellow); }
+.dep-bus { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 26px; }
+.dep-bus::before { content: ''; position: absolute; top: 50%; right: 16.6667%; left: 16.6667%; height: 1px; background: var(--yellow); opacity: .8; }
+.dep-bus span { position: relative; display: block; }
+.dep-bus span::before { content: ''; position: absolute; top: 50%; bottom: 0; left: 50%; width: 1px; background: var(--yellow); }
+.dep-node.consumer { border-color: var(--mint); }
+.dep-caption { grid-column: 1 / -1; justify-self: end; max-width: 420px; margin-top: 12px; color: var(--faint); font: 11px/1.4 'IBM Plex Mono', monospace; }
+.dep-map + .verdict { margin-top: 16px; }
 
 .arrangements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 33px; }
 .arrange { padding: 21px; border: 1px solid var(--line); background: var(--panel); min-height: 280px; }
@@ -345,13 +346,14 @@ h3 { font-size: 20px; line-height: 1.15; }
 .recap-card p { color: var(--muted); font-size: 15px; line-height: 1.35; }
 .ending { display: flex; flex-direction: column; justify-content: center; height: 100%; padding-bottom: 21px; }
 .ending .eyebrow { color: var(--yellow); }
-.ending h1 { font-size: 56px; max-width: 1050px; margin-top: 25px; }
+.ending h1 { font-size: 54px; max-width: 1050px; margin-top: 25px; }
 .ending .rule { width: 100px; height: 5px; background: var(--mint); margin-top: 35px; }
 .ending .small { margin-top: 22px; }
 
 /* Dense slides get their own breathing room at the actual 16:9 viewport. */
 .evidence-slide .result-row { padding: 10px 0; }
 .evidence-slide .result-box { padding-bottom: 3px; }
+.evidence-slide .evidence-layout { margin-top: 34px; }
 .contract-slide .json-card { min-height: 210px; }
 .contract-slide .bridge { margin: 12px 0; }
 .contract-slide .verdict { padding: 9px 16px; font-size: 15px; }
@@ -362,7 +364,7 @@ h3 { font-size: 20px; line-height: 1.15; }
 .handoff-slide .stream-card { min-height: 150px; padding: 16px; }
 .handoff-slide .stream-card p { margin-top: 10px; }
 .handoff-slide .stream-card .artifact { margin-top: 12px; }
-.composition-slide .workflow { margin-top: 24px; }
+.composition-slide .workflow { margin-top: 18px; }
 .composition-slide .workflow-node { min-height: 90px; padding: 12px 14px; }
 .recap-slide .recap-grid { margin-top: 24px; gap: 10px; }
 .recap-slide .recap-card { min-height: 84px; padding: 12px 18px; }
