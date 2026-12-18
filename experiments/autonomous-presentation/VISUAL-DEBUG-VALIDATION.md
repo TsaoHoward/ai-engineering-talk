@@ -2,6 +2,8 @@
 
 Date: 2026-12-02. Tool baseline: `f8e1f4e`; original presentation baseline: `3861b7c`. Validation is limited to the isolated Slidev experiment. No slide copy, layout, connector, or visual defect was changed.
 
+The measurements and layout findings below record that December 2 tool-validation snapshot. The Final Polish follow-up at the end records the current rendered state and supersedes its Slide 19, Slide 22, and overflow status.
+
 ## CSS loading cause and fix
 
 Slidev `53.1.0` compiled the deck's `<style global>` block, embedded before Slide 1 in `slides.md`, into the first slide's generated module stylesheet. Dev only loaded that stylesheet with Slide 1, so later routes lacked the deck rules. A custom `vite.config.ts` `transformIndexHtml` plugin separately copied the raw Markdown block into production `index.html`; that HTML transform did not run for the generated Dev document.
@@ -26,9 +28,8 @@ Screenshots were captured and visually inspected:
 
 Computed styles, positions, and CSS sources also matched:
 
-- Slide 19 `.divider h1`: `font-size: 70px`, `line-height: 40px`, Inter/Noto Sans TC family. The deck rule is from `styles/index.css` (`.divider h1`); the inherited `40px` line-height comes from Slidev's `@slidev/client/styles/layouts-base.css` rule `.slidev-layout h1` (`2.5rem`). Dev and Build apply these same rules, so the known title line overlap remains visible and unchanged. The two rendered text lines occupy y `327.78–468.13px` and `396.24–536.59px`.
-- Slide 22 `.verdict`: `font-size: 16px`, `line-height: 22.4px`, color `rgb(246, 193, 183)`, background `rgba(242, 142, 120, 0.08)`. In Dev its matched rule source is `styles/index.css`; in Build it is the generated `dist/assets/index-*.css` bundle from that same source. Footer and verdict geometry is identical in both modes: footer top `925.66px`, verdict top `927.16px`, bottom `1006.56px`.
-- Slide 22 `.dep-map` measures `x=204.76, y=388.03, width=1496.47, height=539.13px`. Contract node: `x=773.41–1567.12, y=446.22–540.36`; API: `x=324.46–598.30, y=631.07–770.37`; consumer: `x=788.38–1140.63, y=764.57–903.87`; verification: `x=1197.86–1581.54, y=631.07–770.37`. The three rendered line centerlines are `(698.79, 546.35)→(920.00, 659.01)`, `(938.31, 551.48)→(721.67, 661.82)`, and `(924.21, 569.45)→(924.21, 785.10)`. These positions and their deck CSS sources (`styles/index.css` in Dev, the generated `dist/assets/index-*.css` bundle in Build) match across modes. The existing connector misses and caption/node overlap remain unchanged.
+- Historical Slide 19 `.divider h1`: `font-size: 70px`, `line-height: 40px`; those earlier line boxes overlapped. The Final Polish follow-up records the corrected computed line height and current line geometry.
+- Historical Slide 22 `.verdict` and `.dep-map` measurements showed the verdict behind the footer, detached connector endpoints, and a caption/node collision. Those earlier positions were superseded by the grid diagram repair; see the current measurements below.
 
 ## HMR
 
@@ -40,22 +41,42 @@ Before the fix, `npm run qa:render` reported `32/32` PASS. A direct `/22` probe 
 
 Inspector and QA now share `scripts/active-slide.mjs`. A target is valid only when the requested number matches its page marker, Slidev navigation agrees when available, exactly one matching root is visible, its finite width and height are non-zero, and no ancestor hides it with `display`, `visibility`, or `opacity`. QA also requires a non-zero Slidev canvas and measures overflow against that canvas instead of the browser viewport. It gets the deck count from Slidev navigation when exposed; for the production preview, it falls back to the active page marker rather than a hardcoded count.
 
-`npm run test:tools` passed 5/5 regression tests, covering hidden previous slides, ancestor-hidden non-zero targets, zero-sized targets, navigation mismatch, and production count fallback. The corrected Render QA checked all pages `1–32`, with non-zero canvas geometry for all `32/32`; it correctly exited FAIL for existing content findings:
+`npm run test:tools` passed 5/5 regression tests, covering hidden previous slides, ancestor-hidden non-zero targets, zero-sized targets, navigation mismatch, and production count fallback. In this December 2 snapshot, corrected Render QA checked all pages `1–32`, with non-zero canvas geometry for all `32/32`; it reported these then-current content findings:
 
 - Slide 4: `.evidence-layout` enters the existing 8px footer threshold.
 - Slide 6: `.path-note` overlaps the footer.
 - Slide 22: `.dep-map` reaches the footer threshold; `.verdict` overlaps the footer by about `23.91px`.
 - Slide 25: `.workflow` enters the existing 8px footer threshold.
 
+The Slide 4, 6, 22, and 25 footer findings were corrected in the subsequent visual repair. The current Render QA result is 32/32 PASS, as recorded below.
+
 `node scripts/qa.mjs --probe-overflow` added a browser-only `.qa-overflow-probe` to Slide 1. QA failed and reported its `canvas right overflow`; no source slide was modified. The probe remains an opt-in QA flag and does not persist in the rendered deck.
 
-Slide 19's text-line overlap and Slide 22's connector/caption placement are intentionally outside this QA's responsibilities. They remain visible and are not excluded from rendering.
+The earlier text-line and connector findings are not detected by Render QA's bounds-only checks. They were visually repaired and checked with Slidev Inspector; no exclusions or content hiding were added.
 
 ## Build, exports, and Pages preview mode
 
 - `npm run build` passed.
-- `npm run export:png` rendered all 32 pages and the contact sheet. Every committed PNG and the contact sheet were byte-identical to the original baseline after preserving the original CSS cascade.
+- `npm run export:png` rendered all 32 pages and the contact sheet for this historical snapshot.
 - The render and QA scripts now ask Vite for an ephemeral preview port and read the started server URL. This avoids the stale fixed-port preview collision observed during validation and reports startup failures instead of connecting to another process.
-- `npm run export:pdf` passed. Native Slidev PNG export passed for slides 19 and 22 into `/tmp/slidev-native-check-20261202/`.
+- `npm run export:pdf` passed for this historical snapshot. Native Slidev PNG export passed for slides 19 and 22 into `/tmp/slidev-native-check-20261202/`.
 - The existing Pages preview build arguments were also used unchanged: `--base /ai-engineering-talk/pr-preview/pr-22/ --router-mode hash --out ...`. The build passed, and a local preview at `/ai-engineering-talk/pr-preview/pr-22/#/22` loaded active slide `22 / 32` with the normal Slidev canvas and background CSS.
 - Root Pages and PR visual QA workflows were read but not changed. Work remains confined to `experiments/autonomous-presentation/`.
+
+## Final Polish follow-up — 2026-12-18
+
+The deck remains 32 slides with its existing narrative and visual language. This is the current rendered state after the Final Polish edits.
+
+- Slide 1 subtitle now uses `#d8dee8` (13.55:1 against the slide background). The subtitle-to-card gap is 41.7px, with no overlap.
+- Slide 2's road line is centered on all five 28px nodes; the line no longer crosses the labels.
+- Slide 11 uses equal title and description starts across all three work cards. Arrows sit in dedicated gaps.
+- Slide 15 uses the same 20px quote style on both sides, with transparent quote backgrounds and readable light text on the dark cards.
+- Slide 19 `.divider h1` computes to `70px / 84px` font size and line height. Its two text line boxes are `y=290.13–430.47px` and `y=433.90–574.24px`, with no overlap.
+- Slide 21 uses solid handoff arrows and a dashed return path from maintenance to requirements/design, labeled as feedback.
+- Slide 22's contract center is `x=952.98px`; the three activity-node centers are `x=454.17`, `952.98`, and `1451.82px`. Their top edges align with the bus stems. The caption occupies `y=686.50–712.85px`, below the nodes (`bottom=665.97px`); the verdict ends at `819.63px`, above the footer (`top=925.66px`).
+- Slide 30 shows only `案例片段 · Vue 部署學習`. The evidence limits are in its speaker notes and are present in the built Slidev output.
+- Slide 32 now reads “工程師不只要寫好程式，更要學會設計工作。” and keeps “AI 也可以成為學習工程判斷的工具。” as the support line.
+- The deck-wide faint text color is `#8894a4`, with contrast ratios of 5.95:1 on `#10151c`, 5.45:1 on `#171e27`, and 4.96:1 on `#1d2631`.
+- Slidev Inspector screenshots and the production renderer produced byte-identical PNGs for all 32 slides at 1920×1080. The contact sheet was visually checked across all 32 pages, with full-size inspection of the edited and previously flagged slides.
+- `npm run test:tools`: 5/5 passed. `npm run qa:render`: 32/32 passed within canvas and footer bounds.
+- `npm run export:png` regenerated 32 PNGs and `dist/contact-sheet.png`. `npm run export:pdf` produced a valid 32-page PDF 1.7 at `dist/autonomous-presentation.pdf`.

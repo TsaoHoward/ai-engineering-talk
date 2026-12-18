@@ -241,7 +241,7 @@ fonts:
 <div class="slide">
   <div class="topline"><div class="eyebrow">chapter 04 / map</div><div class="page">21 / 32</div></div>
   <div class="section-title"><h2>SDLC 是理解交付活動的地圖</h2><p class="dek">它幫我們定位活動與交接，不是宣告所有工作都必須線性發生。</p></div>
-  <div class="sdlc"><div class="sdlc-step"><div class="sdlc-icon">01</div><strong>需求</strong><span>problem</span></div><div class="sdlc-step"><div class="sdlc-icon">02</div><strong>設計</strong><span>contract</span></div><div class="sdlc-step"><div class="sdlc-icon">03</div><strong>實作</strong><span>code</span></div><div class="sdlc-step"><div class="sdlc-icon">04</div><strong>測試</strong><span>evidence</span></div><div class="sdlc-step"><div class="sdlc-icon">05</div><strong>部署</strong><span>release</span></div><div class="sdlc-step"><div class="sdlc-icon">06</div><strong>維運</strong><span>feedback</span></div></div>
+  <div class="sdlc"><div class="sdlc-step"><div class="sdlc-icon">01</div><strong>需求</strong><span>problem</span></div><div class="sdlc-step"><div class="sdlc-icon">02</div><strong>設計</strong><span>contract</span></div><div class="sdlc-step"><div class="sdlc-icon">03</div><strong>實作</strong><span>code</span></div><div class="sdlc-step"><div class="sdlc-icon">04</div><strong>測試</strong><span>evidence</span></div><div class="sdlc-step"><div class="sdlc-icon">05</div><strong>部署</strong><span>release</span></div><div class="sdlc-step last"><div class="sdlc-icon">06</div><strong>維運</strong><span>feedback</span></div><div class="sdlc-feedback"><svg viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="sdlc-feedback-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="currentColor" /></marker></defs><path d="M 1000 0 V 44 H 0 V 0" marker-end="url(#sdlc-feedback-arrow)" /></svg><span>維運回饋可回到需求／設計</span></div></div>
   <div class="sdlc-note">地圖的價值，在於讓「漏掉了什麼」和「誰需要什麼」變得可見。</div>
   <div class="footer"><span class="micro">map ≠ mandatory sequence</span><span class="micro">activities + handoffs + feedback</span></div>
 </div>
@@ -347,8 +347,12 @@ fonts:
   <div class="topline"><div class="eyebrow">chapter 06 / learning loop</div><div class="page">30 / 32</div></div>
   <div class="section-title"><h2>AI 也可以協助跨越認知門檻</h2><p class="dek">委派不是終點；它可以成為發現缺口、查證與建立理解的入口。</p></div>
   <div class="cycle"><div class="cycle-step"><strong>委派</strong><span>部署後無法連線</span></div><div class="cycle-arrow">→</div><div class="cycle-step"><strong>發現缺口</strong><span>我其實不清楚部署方式</span></div><div class="cycle-arrow">→</div><div class="cycle-step"><strong>一起查證</strong><span>建置、Log、Apache 設定</span></div><div class="cycle-arrow">→</div><div class="cycle-step"><strong>建立理解</strong><span>下次能定義與驗收</span></div></div>
-  <div class="story-note">Vue 部署是一段經驗敘述，不是本 Order API 的 browser evidence；本頁只保留細綱中的學習循環，不捏造 log 或部署結果。</div>
+  <div class="story-tag">案例片段 · Vue 部署學習</div>
   <div class="footer"><span class="micro">ask · inspect · explain · try again</span><span class="micro">AI as a learning tool</span></div>
+  <!--
+  Speaker notes:
+  Vue deployment is an experience narrative, not evidence from the Order API browser case. The listed build, log, and Apache topics are areas explored in that learning story, not verified diagnostics or outcomes. No deployment logs, test results, or successful deployment claim are available for this slide.
+  -->
 </div>
 
 ---
@@ -366,8 +370,8 @@ fonts:
 <!-- 32 -->
 <div class="slide ending">
   <div class="topline"><div class="eyebrow">ending / take it with you</div><div class="page">32 / 32</div></div>
-  <h1>要充分利用 AI 的能力，工程師需要擴大自己定義、整合與判斷工作的能力；<br><span class="accent">AI 也可以成為學習這些能力的工具。</span></h1>
+  <h1>工程師不只要寫好程式，<br><span class="accent">更要學會設計工作。</span></h1>
   <div class="rule"></div>
-  <p class="small">從下一個 Prompt 開始：你交辦的是功能，還是一個可被可靠交付的工作？</p>
+  <p class="small">AI 也可以成為學習工程判斷的工具。</p>
   <div class="footer"><span class="micro">thank you</span><span class="micro">questions / discussion</span></div>
 </div>
