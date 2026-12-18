@@ -343,15 +343,29 @@ fonts:
 ---
 
 <!-- 30 -->
-<div class="slide">
-  <div class="topline"><div class="eyebrow">chapter 06 / learning loop</div><div class="page">30 / 32</div></div>
-  <div class="section-title"><h2>AI 也可以協助跨越認知門檻</h2><p class="dek">委派不是終點；它可以成為發現缺口、查證與建立理解的入口。</p></div>
-  <div class="cycle"><div class="cycle-step"><strong>委派</strong><span>部署後無法連線</span></div><div class="cycle-arrow">→</div><div class="cycle-step"><strong>發現缺口</strong><span>我其實不清楚部署方式</span></div><div class="cycle-arrow">→</div><div class="cycle-step"><strong>一起查證</strong><span>建置、Log、Apache 設定</span></div><div class="cycle-arrow">→</div><div class="cycle-step"><strong>建立理解</strong><span>下次能定義與驗收</span></div></div>
-  <div class="story-tag">案例片段 · Vue 部署學習</div>
-  <div class="footer"><span class="micro">ask · inspect · explain · try again</span><span class="micro">AI as a learning tool</span></div>
+<div class="slide cognition-slide">
+  <div class="topline"><div class="eyebrow">chapter 06 / cognition</div><div class="page">30 / 32</div></div>
+  <div class="section-title"><h2>AI 也可以協助跨越認知門檻</h2><p class="dek">不熟悉的工作邊界，和 AI 一起提問、查證、實驗。</p></div>
+  <div class="cognition-map">
+    <svg class="cognition-contours" viewBox="0 0 650 292" role="img" aria-label="認知範圍從熟悉的功能實作，向外擴展到交付、部署與驗收；AI 協助探索新的邊界。">
+      <circle class="boundary-expanded" cx="339" cy="146" r="141" />
+      <circle class="boundary-learning" cx="325" cy="146" r="102" />
+      <circle class="boundary-known" cx="297" cy="146" r="63" />
+      <text class="cognition-known-kicker" x="297" y="139" text-anchor="middle">已熟悉</text>
+      <text class="cognition-known-label" x="297" y="164" text-anchor="middle">寫出功能</text>
+      <text class="cognition-new-scope" x="447" y="132" text-anchor="middle">交付</text>
+      <text class="cognition-new-scope" x="447" y="154" text-anchor="middle">部署</text>
+      <text class="cognition-new-scope" x="447" y="176" text-anchor="middle">驗收</text>
+      <circle class="cognition-ai-halo" cx="426" cy="45" r="27" />
+      <circle class="cognition-ai-node" cx="426" cy="45" r="19" />
+      <text class="cognition-ai-label" x="426" y="49" text-anchor="middle">AI</text>
+    </svg>
+    <div class="cognition-transfer"><span>新理解</span><div class="transfer-arrow"></div><strong>下次<br>Prompt / Skill</strong></div>
+  </div>
+  <div class="footer"><span class="micro">例：Vue 部署學習</span><span class="micro">a wider boundary, a stronger next prompt</span></div>
   <!--
   Speaker notes:
-  Vue deployment is an experience narrative, not evidence from the Order API browser case. The listed build, log, and Apache topics are areas explored in that learning story, not verified diagnostics or outcomes. No deployment logs, test results, or successful deployment claim are available for this slide.
+  Use the Vue deployment experience to describe a boundary that was not yet understood: how to define delivery, deployment, and acceptance. Explore it with AI through questions, evidence checks, and small experiments; carry the resulting understanding into a later prompt or skill. Evidence limits: Vue deployment is an experience narrative, not evidence from the Order API browser case. Build, log, and Apache are areas explored in that learning story, not verified diagnostics or outcomes. No deployment logs, test results, or successful deployment claim are available for this slide.
   -->
 </div>
 
