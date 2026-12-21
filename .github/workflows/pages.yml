@@ -2,7 +2,7 @@ name: Trusted GitHub Pages deployment
 
 on:
   pull_request_target:
-    branches: [main]
+    branches: [main, feat/presentation-step5]
     types: [opened, reopened, synchronize, closed]
   repository_dispatch:
     types: [m1c-pages-pr]
