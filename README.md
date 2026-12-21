@@ -4,6 +4,14 @@
 
 正式簡報：[從寫 Code 到設計工作](https://tsaohoward.github.io/ai-engineering-talk/)
 
+## 可編輯 PowerPoint
+
+Pages 部署成功時，網頁與 `presentation.pptx` 從同一個 checkout 產生。正式版下載路徑為 `/ai-engineering-talk/presentation.pptx`；PR 預覽使用 `/ai-engineering-talk/pr-preview/pr-<PR 編號>/presentation.pptx`。同目錄的 `source-commit.txt` 記錄建置來源 commit。PPTX 匯出失敗時不發布該次建置；上一次成功的部署仍可能可用。
+
+PPTX 使用 Slidev `pptx-editable` 匯出，不保證所有物件均可編輯，且輸出每頁最終 click 狀態。SVG 等元素可能成為圖片，需在 PowerPoint 內檢查排版與可編輯性。講者備註會隨輸出公開。
+
+PR #22 的 base 分支仍使用較舊的觸發設定；需要自動部署時先確認 base 的 workflow 已支援該 PR，否則使用 main 的 `workflow_dispatch` 執行 `preview` 並指定 PR 編號。
+
 ## 本機 Quick Start
 
 建議使用 Node.js 22 與 npm（CI 使用 Node.js 22）。安裝依賴並啟動即時預覽：
