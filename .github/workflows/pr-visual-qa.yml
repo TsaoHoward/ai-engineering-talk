@@ -28,12 +28,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Slidev export runtime
+        run: npm install --ignore-scripts --no-save --package-lock=false playwright-chromium@1.59.0
+
       - name: Install Chromium for visual acceptance
         run: npx playwright install --with-deps chromium
 
       - name: Build the PR site for its final Pages path
         id: build-site
         run: npm run build -- --base "$SITE_BASE" --router-mode hash --out dist
+
+      - name: Verify editable PowerPoint export
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/slidev export --format pptx-editable --with-clicks false --output "$RUNNER_TEMP/presentation.pptx"
+          test -s "$RUNNER_TEMP/presentation.pptx"
+          unzip -t "$RUNNER_TEMP/presentation.pptx" >/dev/null
 
       - name: Inspect every slide and Click state
         run: |
