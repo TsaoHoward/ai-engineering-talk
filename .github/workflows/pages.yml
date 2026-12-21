@@ -74,6 +74,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Slidev export runtime
+        run: npm install --ignore-scripts --no-save --package-lock=false playwright-chromium@1.59.0
+
       - name: Install Chromium for PPTX export
         run: npx playwright install --with-deps chromium
 
@@ -212,6 +215,13 @@ jobs:
         if: needs.resolve-pr.outputs.project_dir == 'experiments/autonomous-presentation'
         working-directory: source/${{ needs.resolve-pr.outputs.project_dir }}
         run: npm install --ignore-scripts --no-save --package-lock=false @slidev/theme-default@0.25.0
+
+      - name: Install Slidev export runtime when needed
+        working-directory: source/${{ needs.resolve-pr.outputs.project_dir }}
+        run: |
+          if ! node -e "require.resolve('playwright-chromium')" >/dev/null 2>&1; then
+            npm install --ignore-scripts --no-save --package-lock=false playwright-chromium@1.59.0
+          fi
 
       - name: Install Chromium for PPTX export
         working-directory: source/${{ needs.resolve-pr.outputs.project_dir }}
