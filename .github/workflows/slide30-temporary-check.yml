@@ -1,4 +1,4 @@
-name: Slide 30 temporary visual check
+name: Request PR 22 preview refresh
 
 on:
   push:
@@ -6,59 +6,20 @@ on:
       - codex/slide30-cognition-loop-qa
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: read
 
 jobs:
-  render:
+  request-preview:
     runs-on: ubuntu-24.04
-    env:
-      FORCE_COLOR: '0'
-      NO_COLOR: '1'
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        with:
-          node-version: 24
-      - name: Install and render
-        working-directory: experiments/autonomous-presentation
+      - name: Request trusted preview for the verified PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: d52d15965366f14116bb0c711528023363620fb5
         run: |
           set -euo pipefail
-          npm ci
-          npx playwright install --with-deps chromium
-          npm run qa:render
-          npx vite preview --host 127.0.0.1 --port 3037 --strictPort > "$RUNNER_TEMP/slide30-dev.log" 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:3037/30 >/dev/null; then break; fi
-            if ! kill -0 "$pid" 2>/dev/null; then cat "$RUNNER_TEMP/slide30-dev.log"; exit 1; fi
-            sleep 1
-          done
-          node --input-type=module -e '
-            import { chromium } from "playwright-chromium";
-            import fs from "node:fs/promises";
-            const browser = await chromium.launch({headless:true});
-            const page = await browser.newPage({viewport:{width:1920,height:1080}});
-            await page.goto("http://127.0.0.1:3037/30", {waitUntil:"networkidle"});
-            await page.evaluate(() => document.fonts.ready);
-            await page.waitForSelector(".learning-loop-slide");
-            await fs.mkdir("slide30-check",{recursive:true});
-            const read = () => page.locator(".learning-state-copy").evaluateAll(nodes => nodes.map(x=>({text:x.innerText,opacity:getComputedStyle(x).opacity})));
-            const initial = await read();
-            await page.screenshot({path:"slide30-check/initial.png"});
-            await page.keyboard.press("ArrowRight");
-            await page.waitForTimeout(700);
-            const final = await read();
-            await page.screenshot({path:"slide30-check/final.png"});
-            console.log(JSON.stringify({initial,final}));
-            if (initial[0].opacity !== "1" || initial[1].opacity !== "0" || final[0].opacity !== "0" || final[1].opacity !== "1" || initial[2].opacity !== "1" || initial[3].opacity !== "0" || final[2].opacity !== "0" || final[3].opacity !== "1") throw Error("Click states not as expected");
-            await browser.close();
-          '
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: slide30-visual-review
-          path: |
-            experiments/autonomous-presentation/slide30-check/
-            experiments/autonomous-presentation/dist/qa-render/
-          if-no-files-found: warn
+          current="$(gh api "repos/$GITHUB_REPOSITORY/pulls/22" --jq '.head.sha')"
+          test "$current" = "$EXPECTED_HEAD"
+          jq -n '{event_type:"m1c-pages-pr",client_payload:{pr_number:22,action:"synchronize"}}' |
+            gh api "repos/$GITHUB_REPOSITORY/dispatches" --input -
