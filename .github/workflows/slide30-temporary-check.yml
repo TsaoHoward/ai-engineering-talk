@@ -26,7 +26,7 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
           npm run qa:render
-          npm run dev -- --port 3037 > "$RUNNER_TEMP/slide30-dev.log" 2>&1 &
+          npm run dev -- --host 127.0.0.1 --port 3037 --strictPort > "$RUNNER_TEMP/slide30-dev.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 60); do
