@@ -210,9 +210,9 @@ async function main() {
           await page.locator(`.slidev-page[data-slidev-no="${slide}"]`).waitFor({ state: 'visible', timeout: 15000 })
           await page.evaluate(async () => {
             await document.fonts.ready
-            for (const font of ['16px "Deck Inter"', '16px "Deck TC"', '16px "Deck Mono"']) {
-              await document.fonts.load(font)
-              if (!document.fonts.check(font)) throw new Error(`Local font unavailable: ${font}`)
+            for (const font of ['400 16px "Deck Inter"', '700 16px "Deck Inter"', '400 16px "Deck TC"', '700 16px "Deck TC"', '400 16px "Deck Mono"']) {
+              const faces = await document.fonts.load(font)
+              if (faces.length === 0 || !document.fonts.check(font)) throw new Error(`Local font unavailable: ${font}`)
             }
           })
           await page.waitForTimeout(500)
