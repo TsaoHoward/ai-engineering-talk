@@ -68,7 +68,7 @@ npm run visual:acceptance -- --slide 3
 
 兩個 Workflow 分工執行：
 
-- `.github/workflows/pages.yml` 負責正式網站與 PR Preview 的 Build／發布。PR 開啟、重開或更新時會建立或更新預覽；關閉時會清理該預覽路徑。預覽完成部署後，Workflow 會在 PR 留下連結，網址格式為 `https://tsaohoward.github.io/ai-engineering-talk/pr-preview/pr-<PR 編號>/`。
+- `.github/workflows/pages.yml` 負責正式網站與 PR Preview 的 Build／發布。預期在 PR 開啟、重開或更新時建立或更新預覽，關閉時清理該預覽路徑。目前此 repository 的 `pull_request_target` 執行受到 Actions 政策阻擋，需從 `main` 的 Actions 頁手動執行此 workflow，選擇 `preview` 並輸入 PR 編號；清理也需手動觸發。預覽完成部署後，Workflow 會在 PR 留下連結，網址格式為 `https://tsaohoward.github.io/ai-engineering-talk/pr-preview/pr-<PR 編號>/`。
 - `.github/workflows/pr-visual-qa.yml` 在 PR 開啟、重開或更新時獨立執行 Build 與 Visual QA：安裝 Chromium、檢查所有投影片及可到達的 Click 狀態，並上傳截圖與報告 Artifact。
 
 PR Preview 只需 Pages Build／部署完成即可發布，不必等待 Visual QA。合併 `main` 仍受 `protect-main` Ruleset 保護：必須透過 PR，且 `build-and-visual-qa` Required Check 通過。
