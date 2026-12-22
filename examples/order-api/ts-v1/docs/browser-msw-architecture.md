@@ -5,7 +5,7 @@
 ## Real application code, mocked network and DB execution edges
 
 ```text
-Slidev / static Vite Consumer
+Static Vite Consumer
   -> fetch(<site-base>/mock/api/{variant}/orders?...)
      -> browser MSW API handler -> real Controller
         -> AI-direct: OrderRepository -> parameterized SQL
@@ -29,7 +29,7 @@ The established synthetic Consumer expects `{ code, message, data: { items, tota
 - `src/mock-db.ts`: bounded mock SQL evaluator (not a second application).
 - `src/worker.ts`: API / DB MSW handlers.
 - `fixtures/orders.json`: single fixed set of 42 synthetic orders.
-- `test/browser.test.mjs`: real Chromium with Page-reload and Worker-scope verification; generates `generated/browser-evidence.json` as CI artifact.
+- `test/browser.test.mjs`: real Chromium with Page-reload and Worker-scope verification; generates `generated/browser-evidence.json` locally.
 
 Evidence captures source Commit, path, Request URL, HTTP Status, Response Body, Consumer outcome and SQL/parameters, clearly labeling the DB runtime as a bounded Mock instead of real SQLite. Do **not** compare this evidence to a removed Node runtime.
 
@@ -39,8 +39,8 @@ Evidence captures source Commit, path, Request URL, HTTP Status, Response Body, 
 
 **Gate B (functional & contract):** both variants correctly handle default/filtered/paged/empty/invalid queries, stable UTC/date/order/count semantics, existing Consumer contract, unsupported SQL fail-closed, artifact metadata.
 
-**Gate C (canonical source):** one executable application package, one schema, one fixture, one DAO per variant and one browser CI; Node service code removed instead of maintained as a second backend.
+**Gate C (canonical source):** one executable application package, one schema, one fixture, one DAO per variant and one browser test suite; Node service code removed instead of maintained as a second backend.
 
-**Still required:** verify this consolidated package with CI and test an **actual** hosted GitHub Pages PR Preview, including its Service Worker scope. The current Vite static-subpath test is not equivalent to deploying on github.io. Later have Slidev import application code and evidence from the canonical directory; do not copy logic or hand-write duplicate Responses into slides.
+The root Slidev deck imports a source excerpt and displays a static summary of a prior browser run; it does not start this example or publish it to Pages. Run the tests to reproduce evidence. The local Vite static-subpath test is not evidence of a hosted GitHub Pages deployment.
 
 The two variants are intentionally constructed for the talk; do not claim they were produced by a real AI run.
