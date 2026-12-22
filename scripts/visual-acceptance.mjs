@@ -88,6 +88,8 @@ async function auditSlide(page, slide) {
       if (!visible(element)) continue
 
       const rect = element.getBoundingClientRect()
+      // Non-rendering SVG definitions have zero geometry and do not overflow.
+      if (rect.width === 0 && rect.height === 0) continue
       const outside = rect.left < bounds.left - 2 || rect.top < bounds.top - 2
         || rect.right > bounds.right + 2 || rect.bottom > bounds.bottom + 2
       const parentOutside = element.parentElement && element.parentElement !== canvas
