@@ -38,6 +38,7 @@ section {
 }
 
 .slide {
+  font-family: 'Deck Inter', 'Deck TC', sans-serif;
   width: 113.636%;
   height: 113.636%;
   padding: 42px 56px 38px;
