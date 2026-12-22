@@ -1,0 +1,45 @@
+name: PPTX font embedding experiment
+on:
+  push:
+    branches: [codex/pptx-font-research]
+permissions:
+  contents: read
+jobs:
+  try-embedding:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm install --ignore-scripts --no-save --package-lock=false pptx-embed-fonts@0.0.6 playwright-chromium@1.59.0
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m pip install --user fonttools
+      - name: Acquire and verify open fonts
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf' -o /tmp/noto-tc-var.ttf
+          curl -fsSL 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf' -o /tmp/inter-var.ttf
+          curl -fsSL 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmono/NotoSansMono%5Bwdth%2Cwght%5D.ttf' -o /tmp/mono-var.ttf
+          test "$(git hash-object /tmp/noto-tc-var.ttf)" = 82943579ad39c281212df8f14ac999824694a6ab
+          test "$(git hash-object /tmp/inter-var.ttf)" = 047c92f6e2212473dc436020afed689527076d44
+          test "$(git hash-object /tmp/mono-var.ttf)" = 07ecc66508b893f34f09d20951039ac9c136f3b5
+          python3 -m fontTools.varLib.instancer /tmp/noto-tc-var.ttf wght=400 --output=/tmp/noto-tc.ttf
+          python3 -m fontTools.varLib.instancer /tmp/inter-var.ttf wght=400 opsz=14 --output=/tmp/inter.ttf
+          python3 -m fontTools.varLib.instancer /tmp/mono-var.ttf wght=400 wdth=100 --output=/tmp/mono.ttf
+      - run: node scripts/export-pptx.mjs /tmp/experiment.pptx
+      - run: node scripts/font-embedding-experiment.mjs
+      - run: unzip -t /tmp/embedded.pptx >/dev/null
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: font-embedding-experiment
+          path: |
+            /tmp/experiment.pptx
+            /tmp/embedded.pptx
+            /tmp/noto-tc.ttf
+            /tmp/inter.ttf
+            /tmp/mono.ttf
+          if-no-files-found: warn
+          retention-days: 3
