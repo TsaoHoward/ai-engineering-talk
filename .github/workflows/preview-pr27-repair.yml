@@ -365,3 +365,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f operation=main
+
+# Refresh after bundled-font precedence fix.
