@@ -27,3 +27,5 @@ jobs:
           path: /tmp/production.pptx
           if-no-files-found: warn
           retention-days: 3
+
+# Re-run with verified full CJK font blobs.
