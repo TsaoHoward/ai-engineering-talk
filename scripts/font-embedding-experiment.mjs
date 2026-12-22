@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import PPTXEmbedFonts from 'pptx-embed-fonts'
+import { DOMParser, XMLSerializer } from '@xmldom/xmldom'
 
 const embed = new PPTXEmbedFonts()
 await embed.load(await readFile('/tmp/experiment.pptx'))
@@ -8,10 +9,29 @@ for (const name of Object.keys(embed.zip.files).filter(n => /^ppt\/slides\/slide
   xml = xml.replace(/<a:ea\s+typeface="[^"]*"/g, '<a:ea typeface="Noto Sans TC"')
     .replace(/typeface="Deck Inter"/g, 'typeface="Inter"')
     .replace(/typeface="Deck Mono"/g, 'typeface="Noto Sans Mono"')
+    .replace(/typeface="Arial"/g, 'typeface="Inter"')
   embed.zip.file(name, xml)
 }
-for (const [name, file] of [['Noto Sans TC', '/tmp/noto-tc.ttf'], ['Inter', '/tmp/inter.ttf'], ['Noto Sans Mono', '/tmp/mono.ttf']]) {
-  const data = await readFile(file)
-  await embed.addFontFromTTF(name, data)
+for (const [name, file] of [['Noto Sans TC', 'noto-tc'], ['Inter', 'inter'], ['Noto Sans Mono', 'mono']]) {
+  for (const [weight, suffix] of [[400, ''], [700, ' [bold]']]) {
+    const data = await readFile('/tmp/' + file + '-' + weight + '.woff')
+    await embed.addFontFromWOFF(name + suffix, data)
+  }
 }
-await writeFile('/tmp/embedded.pptx', await embed.save())
+await embed.updateFiles()
+const doc = new DOMParser().parseFromString(await embed.zip.file('ppt/presentation.xml').async('string'), 'text/xml')
+const presentation = doc.getElementsByTagName('p:presentation')[0]
+presentation.setAttribute('saveSubsetFonts', 'false')
+const fonts = Array.from(doc.getElementsByTagName('p:embeddedFont'))
+for (const name of ['Noto Sans TC', 'Inter', 'Noto Sans Mono']) {
+  const normal = fonts.find(n => n.getElementsByTagName('p:font')[0].getAttribute('typeface') === name)
+  const bold = fonts.find(n => n.getElementsByTagName('p:font')[0].getAttribute('typeface') === name + ' [bold]')
+  if (!normal || !bold) throw new Error('Missing font pair: ' + name)
+  const id = bold.getElementsByTagName('p:regular')[0].getAttribute('r:id')
+  const boldNode = doc.createElement('p:bold')
+  boldNode.setAttribute('r:id', id)
+  normal.appendChild(boldNode)
+  bold.parentNode.removeChild(bold)
+}
+embed.zip.file('ppt/presentation.xml', new XMLSerializer().serializeToString(doc))
+await writeFile('/tmp/embedded.pptx', await embed.zip.generateAsync({type:'nodebuffer', compression:'DEFLATE', compressionOptions:{level:6}}))

@@ -13,7 +13,9 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npm install --ignore-scripts --no-save --package-lock=false pptx-embed-fonts@0.0.6 playwright-chromium@1.59.0
+      - run: npm install --ignore-scripts --save-exact pptx-embed-fonts@0.0.6 @xmldom/xmldom@0.9.8
+      - run: npm install --ignore-scripts --no-save --package-lock=false playwright-chromium@1.59.0
+      - run: cp package.json /tmp/font-package.json && cp package-lock.json /tmp/font-package-lock.json
       - run: npx playwright install --with-deps chromium
       - run: python3 -m pip install --user fonttools
       - name: Acquire and verify open fonts
@@ -25,9 +27,22 @@ jobs:
           test "$(git hash-object /tmp/noto-tc-var.ttf)" = 82943579ad39c281212df8f14ac999824694a6ab
           test "$(git hash-object /tmp/inter-var.ttf)" = 047c92f6e2212473dc436020afed689527076d44
           test "$(git hash-object /tmp/mono-var.ttf)" = 07ecc66508b893f34f09d20951039ac9c136f3b5
-          python3 -m fontTools.varLib.instancer /tmp/noto-tc-var.ttf wght=400 --output=/tmp/noto-tc.ttf
-          python3 -m fontTools.varLib.instancer /tmp/inter-var.ttf wght=400 opsz=14 --output=/tmp/inter.ttf
-          python3 -m fontTools.varLib.instancer /tmp/mono-var.ttf wght=400 wdth=100 --output=/tmp/mono.ttf
+          for weight in 400 700; do
+            python3 -m fontTools.varLib.instancer /tmp/noto-tc-var.ttf wght=$weight --update-name-table --output=/tmp/noto-tc-$weight.ttf
+            python3 -m fontTools.varLib.instancer /tmp/inter-var.ttf wght=$weight opsz=14 --update-name-table --output=/tmp/inter-$weight.ttf
+            python3 -m fontTools.varLib.instancer /tmp/mono-var.ttf wght=$weight wdth=100 --update-name-table --output=/tmp/mono-$weight.ttf
+          done
+          python3 - <<'PY'
+          from fontTools.ttLib import TTFont
+          for family in ('noto-tc', 'inter', 'mono'):
+              for weight in (400, 700):
+                  font = TTFont(f'/tmp/{family}-{weight}.ttf')
+                  print(family, weight, font['name'].getDebugName(1), font['OS/2'].usWeightClass, font['OS/2'].fsType)
+                  assert font['OS/2'].usWeightClass == weight
+                  assert font['OS/2'].fsType == 0
+                  font.flavor = 'woff'
+                  font.save(f'/tmp/{family}-{weight}.woff')
+          PY
       - run: node scripts/export-pptx.mjs /tmp/experiment.pptx
       - run: node scripts/font-embedding-experiment.mjs
       - run: unzip -t /tmp/embedded.pptx >/dev/null
@@ -38,8 +53,10 @@ jobs:
           path: |
             /tmp/experiment.pptx
             /tmp/embedded.pptx
-            /tmp/noto-tc.ttf
-            /tmp/inter.ttf
-            /tmp/mono.ttf
+            /tmp/noto-tc-*.woff
+            /tmp/inter-*.woff
+            /tmp/mono-*.woff
+            /tmp/font-package.json
+            /tmp/font-package-lock.json
           if-no-files-found: warn
           retention-days: 3
