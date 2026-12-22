@@ -19,7 +19,7 @@ try {
   if (!css.includes(original)) throw new Error('Expected original slide scaling was not found')
   css = css.replace(original, replacement)
   // These three layouts deliberately used a shorter unscaled canvas.
-  css += '\n.hero, .question, .ending { height: 88%; }\n'
+  css += '\n.hero, .question, .ending { height: 88%; }\n.question h1 { margin-top: 12px; }\n'
   // An actual element can be exported; generated pseudo-element lines are omitted.
   css = css.replace('.road::before {', '.road-line {')
   await writeFile(cssPath, css)
