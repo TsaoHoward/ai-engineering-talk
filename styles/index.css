@@ -37,8 +37,7 @@ section {
   padding: 42px 56px 38px;
   position: relative;
   overflow: hidden;
-  transform: scale(.88);
-  transform-origin: top left;
+  zoom: .88;
 }
 
 .slide::after {
