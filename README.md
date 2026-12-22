@@ -1,6 +1,6 @@
 # 從寫 Code 到設計工作
 
-以 Slidev 製作的簡報，主題是 AI 協作、軟體工程與工程師成長。
+以 Slidev 製作的簡報，主題是 AI 協作、軟體工程與工程師成長。目前正式來源為根目錄 `slides.md` 的 32 頁簡報。
 
 正式簡報：[從寫 Code 到設計工作](https://tsaohoward.github.io/ai-engineering-talk/)
 
@@ -9,8 +9,6 @@
 Pages 部署成功時，網頁與 `presentation.pptx` 從同一個 checkout 產生。正式版下載路徑為 `/ai-engineering-talk/presentation.pptx`；PR 預覽使用 `/ai-engineering-talk/pr-preview/pr-<PR 編號>/presentation.pptx`。同目錄的 `source-commit.txt` 記錄建置來源 commit。PPTX 匯出失敗時不發布該次建置；上一次成功的部署仍可能可用。
 
 PPTX 使用 Slidev `pptx-editable` 匯出，不保證所有物件均可編輯，且輸出每頁最終 click 狀態。SVG 等元素可能成為圖片，需在 PowerPoint 內檢查排版與可編輯性。講者備註會隨輸出公開。
-
-PR #22 的 base 分支仍使用較舊的觸發設定；需要自動部署時先確認 base 的 workflow 已支援該 PR，否則使用 main 的 `workflow_dispatch` 執行 `preview` 並指定 PR 編號。
 
 ## 本機 Quick Start
 
@@ -29,21 +27,22 @@ npm run dev
 | --- | --- |
 | `package.json` | 專案依賴與 `dev`、`build`、`visual:acceptance` 等 npm 指令。 |
 | `slides.md` | Slidev 簡報內容、頁面順序與 Click 動畫；是實際簡報的主要來源。 |
-| `components/` | 投影片使用的共用 Vue 元件，例如 `ComparisonTable`、`ArchitectureLayers`、`CalloutStack`。 |
+| `components/SourceExcerpt.vue` | 從 TypeScript 案例載入投影片顯示的程式片段。 |
+| `examples/order-api/ts-v1/` | 簡報使用的可執行 TypeScript 合成案例及測試。 |
 | `styles/index.css` | 簡報的視覺樣式、色彩與元件版面。 |
-| `outline/outline-v0.8.md` | 章節與內容脈絡的規劃，供整理投影片敘事時對照。 |
-| `docs/slide-design-guidelines.md` | 視覺 token、構圖與動態效果的設計指引。 |
+| `outline/outline-v0.8.md` | 歷史規劃文件；正式內容以 `slides.md` 為準。 |
+| `docs/slide-design-guidelines.md` | 目前簡報的視覺與 Click 維護指引。 |
 | `scripts/visual-acceptance.mjs` | 本機全簡報或單頁的視覺驗收，輸出截圖與報告。 |
 | `.github/workflows/pages.yml` | 正式網站部署、同 Repository PR 預覽與關閉清理。 |
 | `.github/workflows/pr-visual-qa.yml` | PR 建置、全簡報視覺驗收與截圖 Artifact。 |
 
-`slides.md` 組合投影片內容與 `components/` 的 Vue 元件，`styles/index.css` 負責呈現樣式；`outline/` 和設計指引分別協助維持內容脈絡與視覺一致性。
+`slides.md` 組合投影片內容與 `components/` 的 Vue 元件，`styles/index.css` 負責呈現樣式；`outline/` 保留歷史脈絡，設計指引協助維持視覺一致性。
 
 ## 日常投影片開發
 
 1. 在 `slides.md` 編輯文字、頁面結構與 `v-click` 動畫。
 2. 將可重用的視覺結構放在 `components/`，並在 `styles/index.css` 維護簡報樣式。
-3. 需要調整章節脈絡時對照 Outline；調整視覺時參考設計指引。
+3. 調整視覺時參考設計指引；舊 Outline 僅供追溯。
 
 使用 `npm run dev` 保持本機即時預覽。
 

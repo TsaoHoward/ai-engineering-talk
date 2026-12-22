@@ -1,5 +1,7 @@
 # Synthetic Order API
 
+> 歷史參考：這份 Java 案例屬於早期規劃，並非目前簡報使用的 TypeScript 案例。正式案例請見 [ts-v1](./ts-v1/README.md)，簡報內容以根目錄 `slides.md` 為準。
+
 這是為簡報製作的合成 Java Spring Boot 案例，沒有引用公司程式或外部專案素材。程式片段只用來討論需求與工程契約，不構成完整可執行的 Spring Boot 專案。
 
 ## 案例需求
