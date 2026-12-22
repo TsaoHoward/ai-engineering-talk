@@ -6,11 +6,13 @@ const embed = new PPTXEmbedFonts()
 await embed.load(await readFile('/tmp/experiment.pptx'))
 for (const name of Object.keys(embed.zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n))) {
   let xml = await embed.zip.file(name).async('string')
-  xml = xml.replace(/<a:ea\s+typeface="[^"]*"/g, '<a:ea typeface="Noto Sans TC"')
+  xml = xml.replace(/<a:ea\b[^>]*\/>/g, '<a:ea typeface="Noto Sans TC"/>')
     .replace(/typeface="Deck Inter"/g, 'typeface="Inter"')
     .replace(/typeface="Deck Mono"/g, 'typeface="Noto Sans Mono"')
     .replace(/typeface="Arial"/g, 'typeface="Inter"')
-  xml = xml.replace(/<a:r>[\\s\\S]*?<\\/a:r>/g, run => /[\\u3400-\\u9fff]/u.test(run) ? run.replace(/lang="[^"]*"/, 'lang="zh-TW"') : run)\n  xml = xml.replace(/<a:r>[\\s\\S]*?<\\/a:r>/g, run => run.includes('↻') ? run.replace(/typeface="Noto Sans Mono"/g, 'typeface="Inter"') : run)\n  embed.zip.file(name, xml)
+  xml = xml.replace(/<a:r>[\s\S]*?<\/a:r>/g, run => /[\u3400-\u9fff]/u.test(run) ? run.replace(/lang="[^"]*"/, 'lang="zh-TW"') : run)
+  xml = xml.replace(/<a:r>[\s\S]*?<\/a:r>/g, run => run.includes('↻') ? run.replace(/typeface="Noto Sans Mono"/g, 'typeface="Inter"') : run)
+  embed.zip.file(name, xml)
 }
 for (const [name, file] of [['Noto Sans TC', 'noto-tc'], ['Inter', 'inter'], ['Noto Sans Mono', 'mono']]) {
   for (const [weight, suffix] of [[400, ''], [700, ' [bold]']]) {
