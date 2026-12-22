@@ -214,6 +214,9 @@ async function main() {
               const faces = await document.fonts.load(font)
               if (faces.length === 0 || !document.fonts.check(font)) throw new Error(`Local font unavailable: ${font}`)
             }
+            const slideRoot = document.querySelector('.slidev-page:not([style*="display: none"]) .slide')
+            if (!slideRoot || !getComputedStyle(slideRoot).fontFamily.includes('Deck Inter'))
+              throw new Error('The bundled text font is not applied to the slide')
           })
           await page.waitForTimeout(500)
 
