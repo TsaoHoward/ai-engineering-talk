@@ -16,6 +16,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm install --ignore-scripts --no-save --package-lock=false playwright-chromium@1.59.0
       - run: npx playwright install --with-deps chromium
       - run: node scripts/export-pptx.mjs /tmp/production.pptx
       - run: node scripts/verify-pptx-fonts.mjs /tmp/production.pptx
