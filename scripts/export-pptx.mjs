@@ -24,7 +24,7 @@ try {
   ]
   for (const [family, file] of faces)
     for (const weight of [400, 700])
-      css += `\\n@font-face { font-family: "${family}"; src: url("./pptx-fonts/${file}-${weight}.woff") format("woff"); font-weight: ${weight}; font-style: normal; font-display: block; }\\n`
+      css += `\n@font-face { font-family: "${family}"; src: url("./pptx-fonts/${file}-${weight}.woff") format("woff"); font-weight: ${weight}; font-style: normal; font-display: block; }\n`
   css = css.replaceAll("'Deck Inter', 'Deck TC', 'Deck Symbols', sans-serif", "'Inter', 'Noto Sans TC', 'Deck Symbols', sans-serif")
     .replaceAll("'Deck Mono', 'Deck Symbols',", "'Noto Sans Mono', 'Noto Sans TC', 'Deck Symbols',")
   // These three layouts deliberately used a shorter unscaled canvas.
