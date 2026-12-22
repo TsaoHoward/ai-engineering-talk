@@ -367,3 +367,5 @@ jobs:
         run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f operation=main
 
 # Refresh after bundled-font precedence fix.
+
+# Refresh the final font coverage repair.
