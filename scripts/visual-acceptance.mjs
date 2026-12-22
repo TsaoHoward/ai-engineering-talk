@@ -88,6 +88,8 @@ async function auditSlide(page, slide) {
       if (!visible(element)) continue
 
       const rect = element.getBoundingClientRect()
+      // Non-rendering SVG definitions have zero geometry and do not overflow.
+      if (rect.width === 0 && rect.height === 0) continue
       const outside = rect.left < bounds.left - 2 || rect.top < bounds.top - 2
         || rect.right > bounds.right + 2 || rect.bottom > bounds.bottom + 2
       const parentOutside = element.parentElement && element.parentElement !== canvas
@@ -206,7 +208,16 @@ async function main() {
         try {
           await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
           await page.locator(`.slidev-page[data-slidev-no="${slide}"]`).waitFor({ state: 'visible', timeout: 15000 })
-          await page.evaluate(() => document.fonts.ready)
+          await page.evaluate(async () => {
+            await document.fonts.ready
+            for (const font of ['400 16px "Deck Inter"', '700 16px "Deck Inter"', '400 16px "Deck TC"', '700 16px "Deck TC"', '400 16px "Deck Mono"', '400 16px "Deck Symbols"']) {
+              const faces = await document.fonts.load(font)
+              if (faces.length === 0 || !document.fonts.check(font)) throw new Error(`Local font unavailable: ${font}`)
+            }
+            const slideRoot = document.querySelector('.slidev-page:not([style*="display: none"]) .slide')
+            if (!slideRoot || !getComputedStyle(slideRoot).fontFamily.includes('Deck Inter'))
+              throw new Error('The bundled text font is not applied to the slide')
+          })
           await page.waitForTimeout(500)
 
           const route = await routeFromPage(page, options.routerMode)

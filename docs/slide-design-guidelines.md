@@ -1,45 +1,12 @@
-# Slide design guidelines
+# 簡報設計與維護指引
 
-Chapter 1 establishes a light `palette-crystal` visual language for technical
-story slides. Reuse these rules for later chapters when the content benefits
-from the same scan-first, staged-reveal approach.
+目前正式簡報是根目錄 `slides.md` 的 32 頁，使用 Slidev default theme、`styles/index.css` 的深色樣式與本機 Vue 元件。此文件描述目前版本；舊版明亮色系及元件規劃僅屬歷史探索。
 
-## Visual tokens
+- 維持 16:9 畫布、深色背景、明亮文字和薄荷綠重點；色彩變數以 `styles/index.css` 為準。
+- 每頁保留清楚的主題、可閱讀的文字與留白；避免擁擠、重疊、裁切及低對比。
+- 依敘事需要使用 Slidev 內建 Click。第 30 頁的回饋循環與兩側文字切換必須在 Click 前後都能正確呈現。
+- 講者備註寫在投影片 Markdown 的 HTML 註解；Pages 產出的可編輯 PPTX 也會包含備註。
+- 程式片段由 `components/SourceExcerpt.vue` 從 `examples/order-api/ts-v1/src/application.ts` 擷取。修改來源時，確認第 78–87 行仍為預期內容。
+- 執行 README 的視覺驗收並人工檢查修改頁及 Click 狀態。PDF／PPTX 與網頁呈現方式可能不同，也應檢查輸出。
 
-- Background: `#f8fbff`; panels: `#ffffff` and `#eef5ff`.
-- Text: `#0f172a`; secondary text: `#475569`; quiet labels: `#64748b`.
-- Lines: `#cbd5e1`; emphasis: blue `#2563eb`, green `#16a34a`, amber
-  `#d97706`, purple `#7c3aed`, cyan `#0891b2`.
-- Use system sans fonts for Chinese and interface text. Use a system monospace
-  stack for API names, types, and code; no remote font is required.
-- Keep the 16:9 canvas airy: content slides use about 3rem horizontal and
-  1.8rem vertical padding, compact headings, and consistent 8px card corners.
-
-## Composition and motion
-
-- Give each slide one narrative job and one dominant visual comparison or
-  structure. Use cards and borders to group related information, not as
-  decoration.
-- Keep labels short and align repeated rows or columns. Reserve the bottom
-  edge for a single takeaway with a clear safe margin.
-- Use `ComparisonTable` for side-by-side implementation choices,
-  `ArchitectureLayers` for responsibility boundaries, and `CalloutStack` for
-  grouped contract decisions. These are local reusable components.
-- Use one `v-click` per meaningful disclosure. Reveal context in speaking
-  order; hidden items retain their space and become visible by opacity so the
-  layout does not jump. The reusable components use Slidev 53's built-in
-  `v-motion` directive for short, low-distance entrances.
-- Keep Traditional Chinese speaker notes in HTML comments, mark each click
-  cue, and end with a sentence that bridges to the next slide.
-
-## Scope and maintenance
-
-- Put content pages under `.slidev-layout.ai-engineering-talk`; keep every
-  chapter visual rule under that class so the cover and other slides are not
-  affected.
-- Define deck tokens on that layout class instead of importing a workspace
-  wide theme stylesheet. Add only variables and component rules the deck uses.
-- Preserve meaning and examples from `outline/outline-v0.8.md` and
-  `examples/order-api/` when expanding the chapter.
-
-The reused Builder components and adapted layout rules retain their MIT notice in `licenses/slides-builder.MIT`.
+`outline/outline-v0.8.md` 與 Java 範例保留作歷史參考，不是目前簡報的內容依據。

@@ -1,5 +1,7 @@
 # 對照 B：符合專案慣例的實作
 
+> 歷史參考：此 Java 對照屬於早期案例；目前簡報使用 [TypeScript 案例](./ts-v1/README.md)。
+
 此實作提供與 [AI 直接實作](ai-direct.md)相同的查詢條件、日期邊界、分頁預設值、上下限、排序和總筆數語意。差異在於它沿用既有元件責任和 API 契約。
 
 以下省略一般 import、DTO getter/setter boilerplate 與共用 `ApiResponse<T>` 實作；`OrderQueryDto` 有標準 setters 供 Spring 綁定 query parameters，`ApiResponse.ok(data)` 回傳固定的 `{ code, message, data }` 外殼。
