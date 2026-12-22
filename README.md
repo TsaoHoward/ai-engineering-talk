@@ -8,7 +8,7 @@
 
 Pages 部署成功時，網頁與 `presentation.pptx` 從同一個 checkout 產生。正式版下載路徑為 `/ai-engineering-talk/presentation.pptx`；PR 預覽使用 `/ai-engineering-talk/pr-preview/pr-<PR 編號>/presentation.pptx`。同目錄的 `source-commit.txt` 記錄建置來源 commit。PPTX 匯出失敗時不發布該次建置；上一次成功的部署仍可能可用。
 
-PPTX 使用 Slidev `pptx-editable` 匯出，且輸出每頁最終 click 狀態。CI 會檢查每頁是否含可編輯文字；檔案產生成功仍不代表所有物件與排版均可編輯或完全一致。SVG 等元素可能成為圖片，需在 PowerPoint 內檢查排版與可編輯性。講者備註會隨輸出公開。
+PPTX 使用 Slidev `pptx-editable` 匯出，且輸出每頁最終 click 狀態。目前為保留已確認的網頁版面，PPTX 匯出仍需處理整頁圖片化問題；檔案產生成功不代表文字可編輯。SVG 等元素可能成為圖片，需在 PowerPoint 內檢查排版與可編輯性。講者備註會隨輸出公開。
 
 ## 本機 Quick Start
 
@@ -37,6 +37,8 @@ npm run dev
 | `.github/workflows/pr-visual-qa.yml` | PR 建置、全簡報視覺驗收與截圖 Artifact。 |
 
 `slides.md` 組合投影片內容與 `components/` 的 Vue 元件，`styles/index.css` 負責呈現樣式；`outline/` 保留歷史脈絡，設計指引協助維持視覺一致性。
+
+字型保存在 `styles/fonts/`，目前是依這份簡報文字產生的子集；新增文字後須重新產生並檢查字型涵蓋範圍，否則新增字元可能使用備援字型。字型授權見 `licenses/`。
 
 ## 日常投影片開發
 

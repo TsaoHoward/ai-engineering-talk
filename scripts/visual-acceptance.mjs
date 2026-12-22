@@ -208,7 +208,13 @@ async function main() {
         try {
           await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
           await page.locator(`.slidev-page[data-slidev-no="${slide}"]`).waitFor({ state: 'visible', timeout: 15000 })
-          await page.evaluate(() => document.fonts.ready)
+          await page.evaluate(async () => {
+            await document.fonts.ready
+            for (const font of ['16px "Deck Inter"', '16px "Deck TC"', '16px "Deck Mono"']) {
+              await document.fonts.load(font)
+              if (!document.fonts.check(font)) throw new Error(`Local font unavailable: ${font}`)
+            }
+          })
           await page.waitForTimeout(500)
 
           const route = await routeFromPage(page, options.routerMode)

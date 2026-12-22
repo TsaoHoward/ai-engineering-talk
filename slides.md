@@ -6,8 +6,7 @@ author: TsaoHoward
 layout: default
 aspectRatio: 16/9
 fonts:
-  sans: Inter, Noto Sans TC, system-ui, sans-serif
-  mono: 'IBM Plex Mono, SFMono-Regular, Consolas, monospace'
+  provider: none
 ---
 
 <!-- 01 -->
