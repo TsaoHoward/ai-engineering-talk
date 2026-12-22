@@ -8,7 +8,7 @@
 
 Pages 部署成功時，網頁與 `presentation.pptx` 從同一個 checkout 產生。正式版下載路徑為 `/ai-engineering-talk/presentation.pptx`；PR 預覽使用 `/ai-engineering-talk/pr-preview/pr-<PR 編號>/presentation.pptx`。同目錄的 `source-commit.txt` 記錄建置來源 commit。PPTX 匯出失敗時不發布該次建置；上一次成功的部署仍可能可用。
 
-PPTX 使用 Slidev `pptx-editable` 匯出，且輸出每頁最終 click 狀態。PPTX 從獨立的匯出樣式產生，不改動正式網頁；CI 檢查每頁是否含文字物件。中文字型目前尚未嵌入 PPTX，跨電腦開啟時的字型、版面及全部物件可編輯性仍需驗收。SVG 等元素可能成為圖片，需在 PowerPoint 內檢查排版與可編輯性。講者備註會隨輸出公開。
+PPTX 使用 Slidev `pptx-editable` 匯出，且輸出每頁最終 click 狀態。PPTX 從獨立的匯出樣式產生，不改動正式網頁；CI 檢查每頁是否含文字物件。PPTX 內嵌完整的 Noto Sans TC、Inter 與 Noto Sans Mono 字型的常規及粗體字重；不同簡報軟體對文字與版面支援仍可能有差異，需在 PowerPoint 內驗收。SVG 等元素可能成為圖片，需在 PowerPoint 內檢查排版與可編輯性。講者備註會隨輸出公開。
 
 ## 本機 Quick Start
 
