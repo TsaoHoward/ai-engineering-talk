@@ -43,6 +43,7 @@ jobs:
                   font.flavor = 'woff'
                   font.save(f'/tmp/{family}-{weight}.woff')
           PY
+      - run: mkdir -p styles/pptx-fonts && cp /tmp/{noto-tc,inter,mono}-{400,700}.woff styles/pptx-fonts/
       - run: node scripts/export-pptx.mjs /tmp/experiment.pptx
       - run: node scripts/font-embedding-experiment.mjs
       - run: unzip -t /tmp/embedded.pptx >/dev/null

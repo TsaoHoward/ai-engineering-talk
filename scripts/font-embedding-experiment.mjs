@@ -10,7 +10,7 @@ for (const name of Object.keys(embed.zip.files).filter(n => /^ppt\/slides\/slide
     .replace(/typeface="Deck Inter"/g, 'typeface="Inter"')
     .replace(/typeface="Deck Mono"/g, 'typeface="Noto Sans Mono"')
     .replace(/typeface="Arial"/g, 'typeface="Inter"')
-  embed.zip.file(name, xml)
+  xml = xml.replace(/<a:r>[\\s\\S]*?<\\/a:r>/g, run => /[\\u3400-\\u9fff]/u.test(run) ? run.replace(/lang="[^"]*"/, 'lang="zh-TW"') : run)\n  xml = xml.replace(/<a:r>[\\s\\S]*?<\\/a:r>/g, run => run.includes('↻') ? run.replace(/typeface="Noto Sans Mono"/g, 'typeface="Inter"') : run)\n  embed.zip.file(name, xml)
 }
 for (const [name, file] of [['Noto Sans TC', 'noto-tc'], ['Inter', 'inter'], ['Noto Sans Mono', 'mono']]) {
   for (const [weight, suffix] of [[400, ''], [700, ' [bold]']]) {
