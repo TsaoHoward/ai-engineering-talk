@@ -28,7 +28,7 @@ try {
   css = css.replaceAll("'Deck Inter', 'Deck TC', 'Deck Symbols', sans-serif", "'Inter', 'Noto Sans TC', 'Deck Symbols', sans-serif")
     .replaceAll("'Deck Mono', 'Deck Symbols',", "'Noto Sans Mono', 'Noto Sans TC', 'Deck Symbols',")
   // These three layouts deliberately used a shorter unscaled canvas.
-  css += '\n.hero, .question, .ending { height: 88%; }\n.question h1 { margin-top: 12px; }\n'
+  css += '\n.hero, .question, .ending { height: 88%; }\n.question h1 { margin-top: 12px; }\n.question .answer.good { padding-right: 64px; }\n'
   // An actual element can be exported; generated pseudo-element lines are omitted.
   css = css.replace('.road::before {', '.road-line {')
   await writeFile(cssPath, css)
