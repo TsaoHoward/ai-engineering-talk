@@ -88,6 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/export-pptx.mjs "$RUNNER_TEMP/presentation.pptx"
+          node scripts/verify-pptx-fonts.mjs "$RUNNER_TEMP/presentation.pptx"
           test -s "$RUNNER_TEMP/presentation.pptx"
           cp "$RUNNER_TEMP/presentation.pptx" dist/presentation.pptx
           git rev-parse HEAD > dist/source-commit.txt
@@ -238,6 +239,7 @@ jobs:
           set -euo pipefail
           if [ "$PROJECT_DIR" = "." ]; then
             node scripts/export-pptx.mjs "$RUNNER_TEMP/presentation.pptx"
+            node scripts/verify-pptx-fonts.mjs "$RUNNER_TEMP/presentation.pptx"
           else
             ./node_modules/.bin/slidev export --format pptx-editable --with-clicks false --output "$RUNNER_TEMP/presentation.pptx"
           fi
