@@ -70,7 +70,7 @@ jobs:
       - name: Verify editable PowerPoint export
         run: |
           set -euo pipefail
-          ./node_modules/.bin/slidev export --format pptx-editable --with-clicks false --output "$RUNNER_TEMP/presentation.pptx"
+          node scripts/export-pptx.mjs "$RUNNER_TEMP/presentation.pptx"
           test -s "$RUNNER_TEMP/presentation.pptx"
           unzip -t "$RUNNER_TEMP/presentation.pptx" >/dev/null
           python -c 'import re, sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); slides = [n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide[0-9]+\.xml", n)]; missing = [n for n in slides if not re.search(rb"<a:t(?:\s|>)", z.read(n))]; print(f"Slides with editable text: {len(slides) - len(missing)}/{len(slides)}"); print("Missing text:", missing); sys.exit(not slides or bool(missing))' "$RUNNER_TEMP/presentation.pptx"

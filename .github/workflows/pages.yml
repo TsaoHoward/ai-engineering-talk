@@ -87,7 +87,7 @@ jobs:
       - name: Export the matching editable PowerPoint
         run: |
           set -euo pipefail
-          ./node_modules/.bin/slidev export --format pptx-editable --with-clicks false --output "$RUNNER_TEMP/presentation.pptx"
+          node scripts/export-pptx.mjs "$RUNNER_TEMP/presentation.pptx"
           test -s "$RUNNER_TEMP/presentation.pptx"
           cp "$RUNNER_TEMP/presentation.pptx" dist/presentation.pptx
           git rev-parse HEAD > dist/source-commit.txt
@@ -236,7 +236,11 @@ jobs:
         working-directory: source/${{ needs.resolve-pr.outputs.project_dir }}
         run: |
           set -euo pipefail
-          ./node_modules/.bin/slidev export --format pptx-editable --with-clicks false --output "$RUNNER_TEMP/presentation.pptx"
+          if [ "$PROJECT_DIR" = "." ]; then
+            node scripts/export-pptx.mjs "$RUNNER_TEMP/presentation.pptx"
+          else
+            ./node_modules/.bin/slidev export --format pptx-editable --with-clicks false --output "$RUNNER_TEMP/presentation.pptx"
+          fi
           test -s "$RUNNER_TEMP/presentation.pptx"
           cp "$RUNNER_TEMP/presentation.pptx" dist/presentation.pptx
           git rev-parse HEAD > dist/source-commit.txt

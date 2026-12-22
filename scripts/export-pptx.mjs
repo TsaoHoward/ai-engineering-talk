@@ -1,0 +1,41 @@
+import { mkdtemp, cp, readFile, writeFile, symlink, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+
+// Export from an isolated copy. The website keeps the approved transform-based layout.
+const root = process.cwd()
+const output = path.resolve(process.argv[2] || 'presentation.pptx')
+const dir = await mkdtemp(path.join(tmpdir(), 'slidev-pptx-'))
+try {
+  for (const name of ['slides.md', 'styles', 'components', 'examples', 'package.json'])
+    await cp(path.join(root, name), path.join(dir, name), { recursive: true })
+  await symlink(path.join(root, 'node_modules'), path.join(dir, 'node_modules'), 'dir')
+
+  const cssPath = path.join(dir, 'styles/index.css')
+  let css = await readFile(cssPath, 'utf8')
+  const original = '  width: 113.636%;\n  height: 113.636%;\n  padding: 42px 56px 38px;\n  position: relative;\n  overflow: hidden;\n  transform: scale(.88);\n  transform-origin: top left;'
+  const replacement = '  width: 100%;\n  height: 100%;\n  padding: 42px 56px 38px;\n  position: relative;\n  overflow: hidden;\n  zoom: .88;'
+  if (!css.includes(original)) throw new Error('Expected original slide scaling was not found')
+  css = css.replace(original, replacement)
+  // These three layouts deliberately used a shorter unscaled canvas.
+  css += '\n.hero, .question, .ending { height: 88%; }\n'
+  // An actual element can be exported; generated pseudo-element lines are omitted.
+  css = css.replace('.road::before {', '.road-line {')
+  await writeFile(cssPath, css)
+
+  const slidesPath = path.join(dir, 'slides.md')
+  let slides = await readFile(slidesPath, 'utf8')
+  const anchor = '<div class="road-step"><div class="road-dot"></div><strong>Workflow</strong><span>工作如何組合</span></div>'
+  if (!slides.includes(anchor)) throw new Error('Expected slide 2 road was not found')
+  slides = slides.replace(anchor, anchor + '\n    <div class="road-line"></div>')
+  await writeFile(slidesPath, slides)
+
+  const proc = spawnSync(path.join(root, 'node_modules/.bin/slidev'),
+    ['export', '--format', 'pptx-editable', '--with-clicks', 'false', '--output', output],
+    { cwd: dir, stdio: 'inherit' })
+  if (proc.error) throw proc.error
+  if (proc.status !== 0) process.exitCode = proc.status || 1
+} finally {
+  await rm(dir, { recursive: true, force: true })
+}
