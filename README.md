@@ -8,7 +8,7 @@
 
 Pages 部署成功時，網頁與 `presentation.pptx` 從同一個 checkout 產生。正式版下載路徑為 `/ai-engineering-talk/presentation.pptx`；PR 預覽使用 `/ai-engineering-talk/pr-preview/pr-<PR 編號>/presentation.pptx`。同目錄的 `source-commit.txt` 記錄建置來源 commit。PPTX 匯出失敗時不發布該次建置；上一次成功的部署仍可能可用。
 
-PPTX 使用 Slidev `pptx-editable` 匯出，且輸出每頁最終 click 狀態。**目前 32 頁版本的匯出器回報每頁都退回圖片，文字目前無法編輯；檔案產生成功不代表可編輯驗收通過。**SVG 等元素可能成為圖片，需在 PowerPoint 內檢查排版與可編輯性。講者備註會隨輸出公開。
+PPTX 使用 Slidev `pptx-editable` 匯出，且輸出每頁最終 click 狀態。CI 會檢查每頁是否含可編輯文字；檔案產生成功仍不代表所有物件與排版均可編輯或完全一致。SVG 等元素可能成為圖片，需在 PowerPoint 內檢查排版與可編輯性。講者備註會隨輸出公開。
 
 ## 本機 Quick Start
 
